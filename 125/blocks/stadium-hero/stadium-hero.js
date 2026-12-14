@@ -4,8 +4,9 @@
  * Contenido de la tabla, reconocido por su contenido:
  *   - 1.ª imagen: la foto aérea del estadio (texto alternativo incluido). Es el LCP.
  *   - 2.ª imagen: la ciudad alrededor (escritorio); 3.ª, opcional: la ciudad en el móvil.
- *   - un encabezado: el titular; cada salto de línea es una línea del titular.
- *   - un párrafo: la entradilla.
+ *   - 1.er texto (o el encabezado, si lo hay): el titular; cada salto de línea
+ *     (Mayús + Intro, <br>) es una línea del titular.
+ *   - 2.º texto: la entradilla.
  *   - un enlace, opcional: destino de la flecha (por defecto, el ancla del spot).
  *
  * La foto se compone en cuanto existe (fitComposition, la misma cámara del V13), así que el
@@ -13,18 +14,11 @@
  * cuando las fotos ya están cargadas; sin WebGL, o con movimiento reducido, queda la foto.
  */
 import { scrollGlyph } from '../../scripts/glyphs.js';
-import { el } from '../../scripts/dom.js';
+import { el, mediaUrl } from '../../scripts/dom.js';
 import { blend, onFrame } from '../../scripts/journey.js';
 import { BACKPLATE, fitComposition } from './stadium-geometry.js';
 
 const PHONE = '(max-width:700px), (max-width:1000px) and (max-height:520px) and (pointer:coarse)';
-
-/** URL de imagen de DA a 2000 px en el formato pedido (el servicio de medios de EDS). */
-function mediaUrl(img, format) {
-  const { pathname } = new URL(img.getAttribute('src'), window.location.href);
-  const ext = format || pathname.split('.').pop();
-  return `${pathname}?width=2000&format=${ext}&optimize=medium`;
-}
 
 function photoPicture(img, className, sources = []) {
   const picture = el('picture');
@@ -56,13 +50,34 @@ function buildTitle(source) {
 }
 
 /**
+ * Textos de la tabla en orden de lectura. En DA el texto de una celda llega suelto
+ * (EDS lo envuelve en <p>) o como encabezado; las celdas de imagen no cuentan.
+ */
+function textBlocks(block) {
+  return [...block.querySelectorAll(':scope > div > div')].flatMap((cell) => {
+    if (cell.querySelector('picture, img')) return [];
+    const nodes = [...cell.querySelectorAll('h1, h2, h3, h4, h5, h6, p')];
+    if (nodes.length) return nodes.filter((node) => node.textContent.trim());
+    return cell.textContent.trim() ? [cell] : [];
+  });
+}
+
+/**
  * @param {Element} block
  */
 export default function decorate(block) {
+  // Un solo estadio por página: una segunda tabla con este nombre no pinta otra escena encima.
+  if (document.querySelector('.stadium-hero .stadium-scene')) {
+    // eslint-disable-next-line no-console
+    console.warn('stadium-hero: ya hay un estadio en la página; se ignora esta tabla.');
+    block.closest('.stadium-hero-wrapper')?.remove();
+    block.remove();
+    return;
+  }
   const images = [...block.querySelectorAll('img')];
-  const heading = block.querySelector('h1, h2, h3, h4, h5, h6');
-  const deckSource = [...block.querySelectorAll('p')]
-    .find((p) => !p.querySelector('picture, img') && p.textContent.trim() && !p.closest('h1, h2, h3, h4, h5, h6'));
+  const texts = textBlocks(block);
+  const heading = texts.find((node) => /^H[1-6]$/.test(node.tagName)) || texts[0];
+  const deckSource = texts.find((node) => node !== heading);
   const link = block.querySelector('a[href]');
   const [stadium, cityWide, cityPhone] = images;
 

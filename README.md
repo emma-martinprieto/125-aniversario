@@ -37,8 +37,9 @@ Una fila por elemento. El código reconoce cada uno por su contenido:
 - **1.ª imagen:** la foto aérea del estadio. Su texto alternativo es el de la foto. Es el LCP.
 - **2.ª imagen:** la ciudad alrededor del estadio (escritorio).
 - **3.ª imagen, opcional:** la ciudad en el móvil.
-- **Encabezado:** el titular. Cada salto de línea (Mayús + Intro) es una línea: «Celebramos / 125 años / de historia».
-- **Párrafo:** la entradilla.
+- **1.er texto:** el titular, en una celda. Cada salto de línea (Mayús + Intro) es una línea: «Celebramos / 125 años / de historia». Puede ser texto normal o un encabezado.
+- **2.º texto:** la entradilla.
+- Solo puede haber una tabla Stadium Hero en la página; si hay otra, se ignora.
 - **Enlace, opcional:** destino de la flecha. Si no hay, baja al spot.
 
 Las fotos se piden a 2000 px porque también son las texturas del relieve 3D. El relieve y la vida

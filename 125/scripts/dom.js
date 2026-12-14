@@ -15,6 +15,19 @@ export function el(tag, className, attrs = {}) {
 }
 
 /**
+ * URL de una imagen de DA a través del servicio de medios de EDS (ancho y formato).
+ * @param {HTMLImageElement} img
+ * @param {string} [format] p. ej. 'webply'; por defecto, la extensión original
+ * @param {number} [width]
+ * @returns {string}
+ */
+export function mediaUrl(img, format, width = 2000) {
+  const { pathname } = new URL(img.getAttribute('src'), window.location.href);
+  const ext = format || pathname.split('.').pop();
+  return `${pathname}?width=${width}&format=${ext}&optimize=medium`;
+}
+
+/**
  * Los enlaces autorados pueden venir como URL completa a esta misma página
  * (https://…/125/#comunidad): se deja solo el ancla.
  * @param {HTMLAnchorElement} a
