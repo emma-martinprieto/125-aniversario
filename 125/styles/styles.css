@@ -671,6 +671,159 @@ main > .section.time-chapter {
   }
 }
 
+/* ─── Botón líquido (125/scripts/liquid.js): historias y Comunidad ─── */
+
+.liquid-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.liquid-action {
+  --disc: 38px;
+  --seam: -6px;
+  --label-w: 188px;
+  --liquid-base: var(--navy);
+
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0;
+  width: calc(var(--disc) + var(--label-w) + 12px);
+  min-height: 44px;
+  padding: 0 12px 0 0;
+  border: 0;
+  border-radius: 26px;
+  background: transparent;
+  color: var(--anniversary-grey);
+  font: 400 14px/1 var(--font-text);
+  letter-spacing: -0.012em;
+  white-space: nowrap;
+  vertical-align: middle;
+  touch-action: manipulation;
+  cursor: pointer;
+  transition: scale 0.28s;
+}
+
+.liquid-action:focus-visible {
+  outline: 2px solid currentcolor;
+  outline-offset: 3px;
+}
+
+.liquid-action > * {
+  pointer-events: none;
+}
+
+.liquid-action .dossier-label {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: var(--label-w);
+  height: var(--disc);
+}
+
+.liquid-action .dossier-sign {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: var(--disc);
+  height: var(--disc);
+}
+
+.liquid-action .dossier-skin {
+  position: absolute;
+  inset: 50% 12px auto 0;
+  height: var(--disc);
+  margin-top: calc(var(--disc) * -0.5);
+  filter: url('#rm-liquid');
+}
+
+.liquid-action .dossier-skin::before,
+.liquid-action .dossier-skin::after {
+  content: '';
+  position: absolute;
+  inset: 0 var(--disc) 0 0;
+  border-radius: 100px;
+  background: var(--liquid-base);
+}
+
+.liquid-action .dossier-skin::after {
+  left: auto;
+  right: 0;
+  width: var(--disc);
+}
+
+.liquid-action .dossier-sign,
+.liquid-action .dossier-skin::after {
+  transform: translateX(var(--seam));
+  transition: transform 0.49s cubic-bezier(0.27, 1.42, 0.3, 1);
+}
+
+.liquid-action .dossier-sign svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.55;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  shape-rendering: geometricprecision;
+  transition: transform 0.36s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.liquid-action[aria-expanded='true'] .dossier-sign svg {
+  transform: rotate(45deg);
+}
+
+.liquid-action:is(:focus-visible, [aria-expanded='true'], :active) {
+  --seam: 8px;
+}
+
+.liquid-action:active {
+  scale: 0.97;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .liquid-action:hover {
+    --seam: 8px;
+  }
+}
+
+@media (width <= 700px) {
+  .liquid-action {
+    --disc: 41px;
+    --label-w: min(188px, calc(100vw - 140px));
+  }
+}
+
+@media (width <= 318px) {
+  .liquid-action {
+    font-size: clamp(11px, 4.2vw, 13px);
+  }
+}
+
+@media (height <= 520px) and (orientation: landscape) {
+  .liquid-action {
+    --disc: 33px;
+
+    min-height: 36px;
+    font-size: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .liquid-action,
+  .liquid-action *,
+  .liquid-action .dossier-skin::after {
+    transition: none !important;
+  }
+}
+
 /* ─── Movimiento reducido ─────────────────────────────── */
 
 @media (prefers-reduced-motion: reduce) {

@@ -91,6 +91,23 @@ Tercer paso del capítulo «Aniversario»: entra desde la izquierda empujando al
 | Años del margen | Dos celdas: `:year-1902:` \| `:year-2027:`. El texto alternativo es el año del nombre del icono, o el texto que se escriba junto al icono. |
 | Papel | `:paper-words:`, la textura de palabras del fondo |
 
+### Bloque Stories (las historias imposibles)
+
+Una fila por historia, en el orden en que se pasan, con estas columnas:
+
+| Columna | Contenido |
+|---|---|
+| 1. Imagen | La foto de la historia. Su texto alternativo la describe. |
+| 2. Etiqueta | «El principio» |
+| 3. Título | «¿Cómo se funda el club más grande del mundo?» |
+| 4. Texto | La entradilla. Se lee al abrir «Descubre más». |
+| 5. Año | «1902», «1977–1987»… Si está vacío, se muestra «Hoy». |
+| 6. Más | Los párrafos del detalle |
+| 7. Vídeo | Enlace al `.mp4` de la historia, subido a DA. Solo se pide al abrir el detalle. |
+| 8. Encuadre (opcional) | Posición de la foto, `49% 39%`. Tras una barra, la del vídeo: `49% 39% / 50% 54%`. |
+
+`#historia-01` … `#historia-12` en la URL abre esa historia.
+
 ### Fragmento /125/nav (cabecera y menú móvil)
 
 Es un documento normal, sin tablas. El código reconoce cada parte por su contenido:
@@ -155,6 +172,22 @@ También sin tablas, y en este orden:
 | `clock-hours` | Unidad: «Horas» |
 | `clock-minutes` | Unidad: «Minutos» |
 | `clock-seconds` | Unidad: «Segundos» |
+| `story-archive` | Nombre del carrusel: «Historias imposibles» |
+| `story-role` | Tipo del carrusel para lectores de pantalla: «carrusel» |
+| `story-nav` | Controles: «Navegar por las historias» |
+| `story-next` | «Siguiente historia» |
+| `story-previous` | «Historia anterior» |
+| `story-pause` | «Pausar el pase automático» |
+| `story-play` | «Reanudar el pase automático» |
+| `story-more` | Botón del detalle: «Descubre más» |
+| `story-close` | Botón del detalle abierto: «Cerrar historia» |
+| `story-video-play` | «Reproducir el vídeo» |
+| `story-video-pause` | «Pausar el vídeo» |
+| `story-retry` | Si el vídeo falla: «Reintentar vídeo» |
+| `story-today` | Año vacío: «Hoy» |
+| `story-full` | «Ver vídeo a pantalla completa» |
+| `story-back` | Salir del modo cine: «Volver a la historia» |
+| `journey-archive-next` | Flecha a la Comunidad: «Continuar a la Comunidad Madridista» |
 
 ## Referencia de diseño
 
