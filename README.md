@@ -47,11 +47,25 @@ en miniatura se cargan después de las fotos; sin WebGL o con movimiento reducid
 
 ### Bloque Film (el spot)
 
-- **Enlace al vídeo** (`.mp4`, `.webm`, `.mov`, `.m4v`): el spot, subido a DA.
+- **Enlace al vídeo** (`.mp4`; EDS no sirve `.webm` desde DA): el spot, subido a DA.
 - **Imagen:** el póster. Su texto alternativo describe el vídeo para los lectores de pantalla.
 
 Se reproduce mudo cuando el spot ocupa el prólogo y avanza con el scroll. El vídeo y el póster no se
 piden hasta que el usuario se acerca al spot. En el móvil vertical aparece el aviso de girarlo.
+
+### Bloque Countdown (el reloj del aniversario)
+
+Abre el capítulo «Aniversario», junto a Pattern y Stories Intro. Una fila por celda, en cualquier
+orden:
+
+- **Imagen:** el fondo del capítulo, la luz de medianoche. Es decorativa: no necesita alt.
+- **Fecha y hora del aniversario** en ISO, con zona: `2027-03-06T00:00:00+01:00`.
+- **1.er texto:** la fecha tal como se lee: «6 de marzo de 2027».
+- **2.º texto:** el detalle: «El 125 aniversario del Real Madrid».
+
+Cuando llega la fecha, el reloj pasa a contar el tiempo transcurrido desde el aniversario. Con el
+scroll, la cámara entra en el hueco de una cifra. Las cifras se dibujan con los contornos de Arizona
+de `125/fonts/arizona-clock-outlines.json`, y mientras cargan se ve el reloj de texto.
 
 ### Fragmento /125/nav (cabecera y menú móvil)
 
@@ -107,6 +121,16 @@ También sin tablas, y en este orden:
 | `rotate-enjoying` | Aviso de girar el móvil: pregunta |
 | `rotate-turn` | Aviso de girar el móvil: indicación |
 | `rotate-stay` | Aviso de girar el móvil: botón de seguir en vertical |
+| `clock-remaining` | Reloj, antes de la fecha: «Quedan» |
+| `clock-elapsed` | Reloj, después de la fecha: «Han pasado» |
+| `clock-until` | Delante de la fecha, antes: «para el» |
+| `clock-since` | Delante de la fecha, después: «desde el» |
+| `clock-until-label` | Nombre accesible del reloj, antes de la fecha |
+| `clock-since-label` | Nombre accesible del reloj, después de la fecha |
+| `clock-days` | Unidad: «Días» |
+| `clock-hours` | Unidad: «Horas» |
+| `clock-minutes` | Unidad: «Minutos» |
+| `clock-seconds` | Unidad: «Segundos» |
 
 ## Referencia de diseño
 

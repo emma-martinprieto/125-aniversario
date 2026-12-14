@@ -1,0 +1,257 @@
+/* Cuenta atrás — cascada final del V13 (.time-art, .clock-panel, #clock-ink). */
+
+/* Las capas se colocan sobre el marco sticky del capítulo, como en el V13. */
+.countdown {
+  display: contents;
+}
+
+.countdown .time-art {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #030408;
+}
+
+.countdown .time-gradient {
+  position: absolute;
+  inset: -6%;
+  background: #030408;
+}
+
+.countdown .time-gradient img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+
+.countdown .clock-panel {
+  --copy-alpha: 1;
+
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--head) var(--outer) 6vh;
+  color: var(--anniversary-grey);
+}
+
+.countdown #clock-ink {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.countdown .clock-panel.vector-ready #clock-ink {
+  opacity: 1;
+}
+
+.countdown .clock-layout {
+  position: relative;
+  top: 2.1svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(100%, 1520px);
+  text-align: center;
+}
+
+.countdown .clock-panel.vector-ready .clock-layout {
+  opacity: 0;
+}
+
+.countdown .clock-caption {
+  color: #ececec;
+  font: 500 clamp(18px, 1.6vw, 29px)/1.22 var(--font-title);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.countdown .clock-layout > h2,
+.countdown .clock-foot,
+.countdown .clock-label {
+  opacity: var(--copy-alpha);
+}
+
+.countdown .clock {
+  position: relative;
+  width: min(100%, 1520px);
+  margin: clamp(28px, 6.1vh, 74px) 0 clamp(27px, 6.6vh, 82px);
+  transform-origin: center;
+}
+
+.countdown .clock-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(5px, 1.1vw, 22px);
+}
+
+.countdown .clock-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+}
+
+.countdown .clock-number {
+  display: block;
+  color: #2b3860;
+  opacity: 0.62;
+  font: 250 clamp(90px, 15.9vw, 267px)/0.95 var(--font-title);
+  font-variant-numeric: tabular-nums;
+  font-synthesis: none;
+  letter-spacing: -0.043em;
+}
+
+.countdown .clock-label {
+  margin-top: 12px;
+  color: #ececec;
+  font: 400 0.71rem/1.45 var(--font-text);
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.countdown .clock-detail {
+  margin: 8px 0 0;
+  color: #ececec;
+  font: 400 clamp(10px, 0.72vw, 12.4px)/1.35 var(--font-text);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+@media (width <= 700px) {
+  .countdown .clock-layout {
+    width: 100%;
+  }
+
+  .countdown .clock {
+    width: min(100%, 560px);
+    margin-block: clamp(26px, 5vh, 48px);
+  }
+
+  .countdown .clock-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(17px, 3svh, 32px) 12px;
+  }
+
+  .countdown .clock-number {
+    font-size: clamp(102px, min(33vw, 19.5svh), 178.5px);
+  }
+
+  .countdown .clock-label {
+    margin-top: 5px;
+    font-size: 0.66rem;
+  }
+
+  .countdown .clock-caption {
+    font-size: clamp(15px, 3.6vw, 19px);
+  }
+
+  .countdown .clock-detail {
+    font-size: clamp(9.2px, 2.35vw, 11.8px);
+  }
+}
+
+@media (height <= 510px) and (orientation: landscape) {
+  .countdown .clock-panel {
+    padding: 42px var(--outer) 7px;
+  }
+
+  .countdown .clock {
+    margin: 12px 0;
+  }
+
+  .countdown .clock-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .countdown .clock-number {
+    font-size: 25.5vh;
+  }
+
+  .countdown .clock-label {
+    margin-top: 4px;
+  }
+
+  .countdown .clock-caption {
+    font-size: 14px;
+  }
+
+  .countdown .clock-detail {
+    font-size: 9.5px;
+  }
+}
+
+/* Teléfono (incluye el móvil apaisado) */
+@media (width <= 700px), (width <= 1000px) and (height <= 520px) and (pointer: coarse) {
+  .countdown .clock-caption {
+    font-size: clamp(17px, 4.8vw, 22px);
+    line-height: 1.24;
+  }
+
+  .countdown .clock-label {
+    font-size: clamp(12.5px, 3.05vw, 15px);
+    line-height: 1.35;
+    letter-spacing: 0.075em;
+  }
+
+  .countdown .clock-detail {
+    font-size: clamp(12px, 2.95vw, 14px);
+    line-height: 1.4;
+    letter-spacing: 0.075em;
+  }
+}
+
+@media (height <= 520px) and (orientation: landscape) and (pointer: coarse) {
+  .countdown .clock-caption {
+    font-size: 17px;
+  }
+
+  .countdown .clock-label,
+  .countdown .clock-detail {
+    font-size: 12px;
+  }
+}
+
+@media (width <= 700px) and (orientation: portrait) and (height <= 690px) {
+  .countdown .clock-panel {
+    padding-block: var(--head) calc(var(--cue-edge) + var(--cue-h) + 18px);
+  }
+
+  .countdown .clock-layout {
+    top: 0;
+  }
+
+  .countdown .clock {
+    margin-block: clamp(16px, 3.8svh, 25px);
+  }
+}
+
+@media (height <= 520px) and (orientation: landscape) {
+  .countdown .clock-panel {
+    padding-block: 46px max(46px, calc(var(--cue-edge) + var(--cue-h) + 5px));
+  }
+
+  .countdown .clock-layout {
+    top: 0;
+  }
+}
+
+@media (width <= 700px) and (orientation: portrait) and (height >= 691px) and (height <= 775px) {
+  .countdown .clock-panel {
+    padding-bottom: calc(var(--cue-edge) + var(--cue-h) + 14px);
+  }
+
+  .countdown .clock-layout {
+    top: 0;
+  }
+}
