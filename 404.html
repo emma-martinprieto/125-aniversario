@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
 
 <head>
   <meta
@@ -7,65 +7,60 @@
     content="script-src 'nonce-aem' 'strict-dynamic' 'unsafe-inline' http: https:; base-uri 'self'; object-src 'none';"
     move-to-http-header="true"
   >
-  <title>Page not found</title>
+  <title>Página no encontrada · Real Madrid 125 aniversario</title>
+  <meta name="robots" content="noindex">
   <script nonce="aem" type="text/javascript">
     window.isErrorPage = true;
     window.errorCode = '404';
   </script>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta property="og:title" content="Page not found">
-  <script nonce="aem" src="/scripts/scripts.js" type="module"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta property="og:title" content="Página no encontrada · Real Madrid 125 aniversario">
+  <link rel="icon" type="image/svg+xml" href="/125/icons/favicon.svg">
+  <script nonce="aem" src="/125/scripts/scripts.js" type="module"></script>
   <script nonce="aem" type="module">
-    window.addEventListener('load', () => {
-      if (document.referrer) {
-        const { origin, pathname } = new URL(document.referrer);
-        if (origin === window.location.origin) {
-          const backBtn = document.createElement('a');
-          backBtn.classList.add('button', 'error-button-back');
-          backBtn.href = pathname;
-          backBtn.textContent = 'Go back';
-          backBtn.title = 'Go back';
-          const btnContainer = document.querySelector('.button-container');
-          btnContainer.append(backBtn);
-        }
-      }
-    });
-  </script>
-  <script nonce="aem" type="module">
-    import { sampleRUM } from '/scripts/aem.js';
+    import { sampleRUM } from '/125/scripts/aem.js';
     sampleRUM('404', { source: document.referrer });
   </script>
-  <link rel="stylesheet" href="/styles/styles.css">
+  <link rel="stylesheet" href="/125/styles/styles.css">
   <style>
     main.error {
-      min-height: calc(100vh - var(--nav-height));
-      display: flex;
-      align-items: center;
+      display: grid;
+      place-content: center;
+      gap: 28px;
+      min-height: 100svh;
+      padding: var(--head) var(--outer);
+      color: var(--anniversary-grey);
+      text-align: center;
     }
 
     main.error .error-number {
-      width: 100%;
+      font: 250 clamp(96px, 16vw, 220px)/1 var(--font-title);
+      color: var(--anniversary-blue);
     }
 
-    main.error .error-number text {
-      font-family: monospace;
+    main.error .error-message {
+      font: 500 clamp(22px, 2.4vw, 34px)/1.1 var(--font-title);
+      text-transform: uppercase;
+    }
+
+    main.error .error-home {
+      justify-self: center;
+      font: 400 clamp(.5292rem, .612vw, .576rem)/1.2 var(--font-text);
+      letter-spacing: .23em;
+      text-transform: uppercase;
+      border-bottom: 1px solid currentColor;
+      padding-bottom: 6px;
     }
   </style>
-  <link rel="stylesheet" href="/styles/lazy-styles.css">
+  <link rel="stylesheet" href="/125/styles/lazy-styles.css">
 </head>
 
 <body>
   <header></header>
   <main class="error">
-    <div class="section">
-      <svg viewBox="1 0 38 18" class="error-number">
-        <text x="0" y="17">404</text>
-      </svg>
-      <h2 class="error-message">Page Not Found</h2>
-      <p class="button-container">
-        <a href="/" class="button secondary error-button-home">Go home</a>
-      </p>
-    </div>
+    <p class="error-number">404</p>
+    <h1 class="error-message">Página no encontrada</h1>
+    <a href="/125/" class="error-home">Volver al 125 aniversario</a>
   </main>
   <footer></footer>
 </body>

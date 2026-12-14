@@ -8,6 +8,9 @@ helix-importer-ui
 *.bak
 .idea
 
+# referencia de diseño (HTML de ~49 MB con assets en base64) y material derivado
+_ref/
+
 # Ensure these files are tracked
 !CLAUDE.md
 !AGENTS.md

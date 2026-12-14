@@ -3,7 +3,13 @@
   content="script-src 'nonce-aem' 'strict-dynamic' 'unsafe-inline' http: https:; base-uri 'self'; object-src 'none'; frame-src 'self' https:; require-trusted-types-for 'script';"
   move-to-http-header="true"
 />
-<meta name="viewport" content="width=device-width, initial-scale=1"/>
-<script nonce="aem" src="/scripts/aem.js" type="module"></script>
-<script nonce="aem" src="/scripts/scripts.js" type="module"></script>
-<link rel="stylesheet" href="/styles/styles.css"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="theme-color" content="#000000"/>
+<!-- La landing vive en /125/ (realmadrid.com/125): codeBasePath sale de la ruta de scripts.js -->
+<script nonce="aem" src="/125/scripts/aem.js" type="module"></script>
+<script nonce="aem" src="/125/scripts/scripts.js" type="module"></script>
+<link rel="stylesheet" href="/125/styles/styles.css"/>
+<link rel="icon" type="image/svg+xml" href="/125/icons/favicon.svg"/>
+<!-- Fuentes que la portada (#opening) espera antes de abrirse -->
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/125/fonts/arizona-regular.woff2"/>
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/125/fonts/rm-neue-regular.woff2"/>

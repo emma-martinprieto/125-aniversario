@@ -1,0 +1,50 @@
+/*
+ * Tipografías del 125 aniversario, extraídas de _ref/Real_Madrid_125_Landing_V13.html.
+ * Arizona: titulares y reloj (250 Thin, 400 Regular, 500 Medium).
+ * RM Neue: texto e interfaz (400 Regular, 600 SemiBold).
+ * Las familias se usan con --font-title y --font-text (styles.css).
+ */
+
+/* ─── Arizona ─────────────────────────────────────────── */
+
+@font-face {
+  font-family: Arizona;
+  font-style: normal;
+  font-weight: 250;
+  font-display: swap;
+  src: url('../fonts/arizona-thin.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: Arizona;
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/arizona-regular.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: Arizona;
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('../fonts/arizona-medium.woff2') format('woff2');
+}
+
+/* ─── RM Neue ─────────────────────────────────────────── */
+
+@font-face {
+  font-family: 'RM Neue';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/rm-neue-regular.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'RM Neue';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../fonts/rm-neue-semibold.woff2') format('woff2');
+}

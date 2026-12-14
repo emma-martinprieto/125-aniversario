@@ -1,0 +1,253 @@
+/*
+ * Real Madrid · 125 aniversario — estilos globales.
+ * Referencia: _ref/Real_Madrid_125_Landing_V13.html (2.º <style>). Las variables siguen
+ * el orden de cascada del original: las capas posteriores ganan a las anteriores, así que
+ * el orden de las @media de este archivo importa.
+ * Lo propio de cada bloque vive en 125/blocks/<bloque>/<bloque>.css.
+ */
+
+/* ─── Variables ───────────────────────────────────────── */
+
+:root {
+  /* color */
+  --navy: #2b3860;
+  --paper: #fff;
+  --ink: #121829;
+  --anniversary-blue: #2b3860;
+  --anniversary-grey: #ececec;
+  --night: #000;
+
+  /* tipografía */
+  --font-title: 'Arizona', georgia, serif;
+  --font-text: 'RM Neue', arial, sans-serif;
+
+  /* márgenes laterales y alto de la cabecera */
+  --outer: clamp(22px, 4.4vw, 86px);
+  --head: 75px;
+
+  /* separación de la navegación, centrada en el escudo */
+  --nav-space: clamp(20px, 2.625vw, 45px);
+  --guide-weight: 1.04px;
+
+  /* flecha guía (scroll-glyph): tamaño y distancia al borde inferior del primer frame */
+  --cue-w: 20px;
+  --cue-h: 33px;
+  --cue-edge: max(3.2svh, 16px, env(safe-area-inset-bottom));
+  --cue-center: calc(var(--cue-edge) + var(--cue-h) * 0.5);
+  --cue-bottom: calc(var(--cue-center) - 22px);
+}
+
+@media (width <= 700px) {
+  :root {
+    --head: 63px;
+    --outer: 18px;
+    --cue-w: 18px;
+    --cue-h: 29px;
+  }
+}
+
+@media (height <= 510px) and (orientation: landscape) {
+  :root {
+    --head: 50px;
+    --cue-w: 16px;
+    --cue-h: 20px;
+    --cue-edge: max(12px, env(safe-area-inset-bottom));
+  }
+}
+
+@media (width <= 360px) {
+  :root {
+    --outer: 11px;
+  }
+}
+
+@media (width >= 480px) and (width <= 800px) {
+  :root {
+    --nav-space: clamp(11.25px, 2.375vw, 20px);
+  }
+}
+
+@media (width <= 479px) {
+  :root {
+    --nav-space: clamp(8.75px, 2.75vw, 13.75px);
+  }
+}
+
+/* «Teléfono»: móvil vertical, o táctil apaisado de poca altura (cabecera y menú móviles) */
+@media (width <= 700px), (width <= 1000px) and (height <= 520px) and (pointer: coarse) {
+  :root {
+    --phone-gutter: max(20px, env(safe-area-inset-left));
+    --phone-right: max(20px, env(safe-area-inset-right));
+    --head: calc(64px + env(safe-area-inset-top));
+  }
+}
+
+@media (width <= 700px) and (orientation: portrait) {
+  :root {
+    --cue-w: 22.77px;
+    --cue-h: 36.685px;
+    --cue-edge: max(6.5svh, 32px, calc(env(safe-area-inset-bottom) + 10px));
+  }
+}
+
+@media (height <= 520px) and (orientation: landscape) and (pointer: coarse) {
+  :root {
+    --head: calc(48px + env(safe-area-inset-top));
+    --cue-w: 20.24px;
+    --cue-h: 25.3px;
+    --cue-edge: max(12px, calc(env(safe-area-inset-bottom) + 4px));
+  }
+}
+
+/* ─── Base ────────────────────────────────────────────── */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--night);
+  scroll-behavior: smooth;
+  /* stylelint-disable-next-line property-no-vendor-prefix -- Safari iOS solo lo admite con prefijo */
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html {
+    scrollbar-gutter: stable;
+  }
+}
+
+body {
+  display: none;
+  margin: 0;
+  overflow-x: clip;
+  color: var(--ink);
+  background-color: var(--night);
+  font: 400 16px/1.45 var(--font-text);
+}
+
+body.appear {
+  display: block;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+img {
+  display: block;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  color: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button:not(:disabled),
+input[type='range'] {
+  cursor: pointer;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid currentcolor;
+  outline-offset: 5px;
+}
+
+.visually-hidden,
+.skip:not(:focus) {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.skip:focus {
+  position: fixed;
+  z-index: 200;
+  left: 1rem;
+  top: 1rem;
+  background: var(--paper);
+  color: var(--navy);
+  padding: 10px 16px;
+}
+
+/* ─── Estructura de EDS ───────────────────────────────── */
+
+/* La cabecera del diseño es fija y va sobre el estadio: no reserva alto. */
+header .header,
+footer .footer {
+  visibility: hidden;
+}
+
+header .header[data-block-status='loaded'],
+footer .footer[data-block-status='loaded'] {
+  visibility: visible;
+}
+
+/* Cada capítulo ocupa todo el ancho; los bloques ponen sus propios márgenes. */
+main > .section {
+  margin: 0;
+  padding: 0;
+}
+
+main > .section > div {
+  margin: 0;
+  padding: 0;
+}
+
+main img {
+  max-width: 100%;
+  height: auto;
+}
+
+.icon {
+  display: inline-block;
+  height: 24px;
+  width: 24px;
+}
+
+.icon img {
+  height: 100%;
+  width: 100%;
+}
+
+/* ─── Movimiento reducido ─────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
