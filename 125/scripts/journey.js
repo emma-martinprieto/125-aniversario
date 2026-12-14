@@ -42,9 +42,21 @@ const CHAPTERS = {
 
 const dom = {};
 
+/**
+ * Sección de un capítulo. Si sus bloques llegan repartidos en varias secciones (un salto
+ * de sección de más en DA), se reúnen en la primera, en orden, y se quitan las vacías.
+ */
 function sectionWith(main, blocks) {
-  return [...main.querySelectorAll(':scope > .section')]
-    .find((section) => blocks.some((name) => section.querySelector(`:scope > div > .${name}`)));
+  const selector = blocks.map((name) => `:scope > div > .${name}`).join(', ');
+  const [home, ...rest] = [...main.querySelectorAll(':scope > .section')]
+    .filter((section) => section.querySelector(selector));
+  rest.forEach((section) => {
+    section.querySelectorAll(selector).forEach((block) => home.append(block.parentElement));
+    const leftover = [...section.children].some((child) => child.textContent.trim()
+      || child.querySelector('img, picture, video, iframe, .block'));
+    if (!leftover) section.remove();
+  });
+  return home;
 }
 
 /** Mete los wrappers de bloque de una sección en un marco sticky. */
@@ -157,6 +169,7 @@ const flags = { fullMode: false };
  *  t                 avance del capítulo sticky (reloj → patrón → intro), 0–1
  *  pushPanel         paso horizontal patrón → intro, 0–1
  *  bridge            puente de color de la intro a las historias, 0–1
+ *  isFilm            el spot ocupa el prólogo (se reproduce y responde al scroll)
  *  cover             entrada del capítulo sticky sobre el prólogo, 0–1
  *  navAlpha          opacidad de la cabecera
  *  palette           { night, paper, ink } clases de la cabecera
@@ -177,6 +190,7 @@ export const state = {
   formTop: Infinity,
   footerTop: Infinity,
   p: 0,
+  isFilm: false,
   t: 0,
   pushPanel: 0,
   bridge: 0,
@@ -335,6 +349,7 @@ function paint() {
   state.cover = clamp((y - (timeTop - view)) / view);
   state.navAlpha = Math.max(1 - blend(p, 0.16, 0.35), blend(state.cover, 0.76, 1));
   const isFilm = p >= 0.64 && y < timeTop - view * 0.21;
+  state.isFilm = isFilm;
 
   // Capítulo sticky: reloj → patrón → intro
   state.t = clamp((y - timeTop) / state.timeHeight);

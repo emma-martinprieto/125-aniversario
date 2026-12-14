@@ -24,7 +24,7 @@ la landing NFL bajo `/nfl/`.
 
 - **Portada:** tabla `Opening` arriba del todo, en su propia sección, con dos filas: el icono `:sello-125:` y la foto nocturna del fondo.
   No es un bloque. `125/scripts/opening.js` la saca del flujo y monta la portada.
-- **Capítulos:** `125/scripts/journey.js` los reconoce por los bloques que contienen y monta la estructura sticky. Cada grupo va en su propia sección, en este orden:
+- **Capítulos:** `125/scripts/journey.js` los reconoce por los bloques que contienen y monta la estructura sticky. Cada grupo va en su propia sección, en este orden (si un grupo queda partido en varias secciones, el código lo reúne en la primera):
   1. `stadium-hero` y `film`;
   2. `countdown`, `pattern` y `stories-intro`;
   3. `stories`;
@@ -44,6 +44,14 @@ Una fila por elemento. El código reconoce cada uno por su contenido:
 
 Las fotos se piden a 2000 px porque también son las texturas del relieve 3D. El relieve y la vida
 en miniatura se cargan después de las fotos; sin WebGL o con movimiento reducido queda la foto.
+
+### Bloque Film (el spot)
+
+- **Enlace al vídeo** (`.mp4`, `.webm`, `.mov`, `.m4v`): el spot, subido a DA.
+- **Imagen:** el póster. Su texto alternativo describe el vídeo para los lectores de pantalla.
+
+Se reproduce mudo cuando el spot ocupa el prólogo y avanza con el scroll. El vídeo y el póster no se
+piden hasta que el usuario se acerca al spot. En el móvil vertical aparece el aviso de girarlo.
 
 ### Fragmento /125/nav (cabecera y menú móvil)
 
@@ -89,6 +97,16 @@ También sin tablas, y en este orden:
 | `footer-home` | Escudo del pie (volver al inicio) |
 | `footer-nav` | Nombre accesible de las columnas del pie |
 | `footer-legal` | Nombre accesible de los enlaces legales |
+| `film-label` | Nombre accesible del spot |
+| `film-play` | Botón de reproducir el spot |
+| `film-pause` | Botón de pausar el spot |
+| `film-full` | Botón de pantalla completa |
+| `film-exit-full` | Botón de salir de pantalla completa |
+| `film-position` | Barra de posición del spot |
+| `film-next` | Flecha al capítulo del reloj |
+| `rotate-enjoying` | Aviso de girar el móvil: pregunta |
+| `rotate-turn` | Aviso de girar el móvil: indicación |
+| `rotate-stay` | Aviso de girar el móvil: botón de seguir en vertical |
 
 ## Referencia de diseño
 
