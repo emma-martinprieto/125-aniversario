@@ -47,16 +47,17 @@ function ensureFilter() {
  * @param {string} tag 'button' o 'a'
  * @param {string} className clases además de liquid-action
  * @param {Object} [attrs]
+ * @param {string} [sign] trazo del signo del disco (por defecto, «+»)
  * @returns {{ action: HTMLElement, label: HTMLElement }}
  */
-export default function liquidAction(tag, className, attrs = {}) {
+export default function liquidAction(tag, className, attrs = {}, sign = 'M2 8h12m-6-6v12') {
   ensureFilter();
   const action = el(tag, `${className} liquid-action`.trim(), attrs);
   if (tag === 'button') action.type = 'button';
   const label = el('span', 'dossier-label');
-  const sign = el('span', 'dossier-sign', { 'aria-hidden': 'true' });
-  sign.append(glyph('0 0 16 16', ['M2 8h12m-6-6v12']));
+  const disc = el('span', 'dossier-sign', { 'aria-hidden': 'true' });
+  disc.append(glyph('0 0 16 16', [sign]));
   const skin = el('span', 'dossier-skin', { 'aria-hidden': 'true' });
-  action.append(label, sign, skin);
+  action.append(label, disc, skin);
   return { action, label };
 }

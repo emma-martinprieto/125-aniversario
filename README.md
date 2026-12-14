@@ -108,6 +108,20 @@ Una fila por historia, en el orden en que se pasan, con estas columnas:
 
 `#historia-01` … `#historia-12` en la URL abre esa historia.
 
+### Bloque Join (Comunidad Madridista)
+
+En su propia sección, tras las historias. El orden de las celdas da igual: el bloque las reconoce por su tipo.
+
+| Contenido | Ejemplo |
+|---|---|
+| Titular (primer encabezado) | «No te pierdas la próxima *historia imposible*», con el final en cursiva |
+| Texto del titular (primer párrafo) | «Si todavía no eres socio…» |
+| Titular de la tarjeta (segundo encabezado) | «Únete a la Comunidad Madridista» |
+| Texto de la tarjeta (segundo párrafo) | «Completa tu alta gratuita…» |
+| Botón | Un enlace: su texto es el del botón («Continuar en Madridistas»). Sin URL definitiva, `#`. |
+| Órbita | Hasta 12 imágenes (miniaturas de las historias), con el texto alternativo vacío: son decorativas |
+| Papel | `:paper-words:` |
+
 ### Fragmento /125/nav (cabecera y menú móvil)
 
 Es un documento normal, sin tablas. El código reconoce cada parte por su contenido:

@@ -1,0 +1,254 @@
+/* Comunidad Madridista — cascada final del V13 (section.rm-join#comunidad), sin formulario. */
+
+/* La sección de la Comunidad (journey.js le da el id #comunidad). */
+main > .section.join-container {
+  --join-ink: var(--navy);
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #fff;
+  color: var(--join-ink);
+  font-family: var(--font-text);
+}
+
+/* Papel de palabras, más tenue que en la intro. */
+.join .community-paper {
+  position: absolute;
+  inset: -1.5%;
+  z-index: -2;
+  display: grid;
+  grid-template-rows: repeat(6, 1fr);
+  overflow: hidden;
+  opacity: 0.045;
+  filter: blur(1.15px);
+  pointer-events: none;
+}
+
+.join .community-paper i {
+  display: block;
+  background-image: var(--paper-tile);
+  background-size: auto 89%;
+  background-repeat: repeat-x;
+  background-position: var(--word-shift, 0) center;
+}
+
+.join .community-paper i:nth-child(3n + 1) {
+  --word-shift: -13vw;
+}
+
+.join .community-paper i:nth-child(3n + 2) {
+  --word-shift: -42vw;
+}
+
+.join .community-paper i:nth-child(3n) {
+  --word-shift: -27vw;
+}
+
+/* Órbita de miniaturas de las historias */
+.join .story-orbit {
+  --reach: clamp(165px, 21vw, 370px);
+
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  container-type: size;
+  user-select: none;
+  pointer-events: none;
+}
+
+.join .story-orbit::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #ffffff52, transparent 21%, transparent 81%, #fff6), radial-gradient(ellipse at 22% 47%, #ffffffc2 4%, #ffffff6b 26%, transparent 53%);
+}
+
+.join .orbit-print {
+  position: absolute;
+  top: 52%;
+  left: 50%;
+  width: clamp(105px, 11vw, 205px);
+  aspect-ratio: 1.53;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #d7deea;
+  opacity: 0.42;
+  filter: saturate(0.64);
+  transform: translate(-50%, -50%) rotate(var(--angle)) translateX(var(--radius)) rotate(90deg) rotate(var(--tilt));
+  animation: archive-orbit var(--period) linear infinite;
+  animation-play-state: paused;
+}
+
+.join .orbit-print img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.join .orbit-print.ring-0 {
+  --radius: var(--reach);
+
+  width: clamp(95px, 8.5vw, 150px);
+  opacity: 0.3;
+}
+
+.join .orbit-print.ring-1 {
+  --radius: calc(var(--reach) * 1.75);
+}
+
+.join .orbit-print.ring-2 {
+  --radius: calc(var(--reach) * 2.62);
+
+  width: clamp(138px, 14vw, 244px);
+  opacity: 0.45;
+}
+
+.join .story-orbit.is-visible .orbit-print {
+  animation-play-state: running;
+}
+
+@keyframes archive-orbit {
+  to {
+    transform: translate(-50%, -50%) rotate(calc(var(--angle) + var(--revolution))) translateX(var(--radius)) rotate(90deg) rotate(var(--tilt));
+  }
+}
+
+/* Titular y tarjeta */
+.join .join-wrap {
+  position: relative;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(340px, 0.75fr);
+  align-items: start;
+  column-gap: clamp(42px, 8vw, 135px);
+  max-width: 1610px;
+  margin: 0 auto;
+  padding: clamp(130px, 13vw, 224px) clamp(24px, 6vw, 98px);
+}
+
+.join .join-editorial {
+  position: relative;
+  min-width: 0;
+}
+
+.join .join-editorial h2 {
+  max-width: 15.5ch;
+  margin: 0;
+  color: var(--join-ink);
+  font: normal 500 clamp(40px, 4.5vw, 77px) / 0.96 var(--font-title);
+  letter-spacing: -0.043em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.join .join-editorial h2 em {
+  font: inherit;
+}
+
+.join .join-editorial p {
+  max-width: 44ch;
+  margin: clamp(20px, 2.4vw, 36px) 0 0;
+  color: #344356;
+  font-size: clamp(14.5px, 1vw, 16.5px);
+  line-height: 1.51;
+}
+
+.join .join-panel {
+  margin: 0;
+  padding: clamp(30px, 3.2vw, 56px);
+  border: 1px solid #dfe3e9;
+  border-radius: 22px;
+  background: rgb(252 253 254 / 96%);
+  box-shadow: 0 12px 70px #1621320d;
+  color: var(--join-ink);
+}
+
+.join .join-panel h3 {
+  max-width: 19ch;
+  margin: 0;
+  color: var(--join-ink);
+  font: 600 clamp(25px, 2.06vw, 37px) / 1.07 var(--font-text);
+  letter-spacing: -0.045em;
+}
+
+.join .join-panel p {
+  margin: 14px 0 25px;
+  color: #48566c;
+  font: 400 1rem/1.48 var(--font-text);
+}
+
+.join .join-button {
+  margin-top: 5px;
+  text-decoration: none;
+}
+
+.join .join-button:focus-visible {
+  outline-color: var(--navy);
+}
+
+@media (width >= 801px) {
+  .join .join-editorial {
+    padding-top: calc(clamp(30px, 3.2vw, 56px) + 1px);
+  }
+}
+
+@media (width <= 800px) {
+  .join .story-orbit {
+    --reach: clamp(142px, 25vw, 225px);
+  }
+
+  .join .story-orbit::after {
+    background: radial-gradient(ellipse at 28% 35%, #ffffffb5, #ffffff54 40%, transparent 74%);
+  }
+
+  .join .join-wrap {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+    padding-block: clamp(89px, 16vw, 132px);
+  }
+
+  .join .join-panel {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 580px;
+  }
+}
+
+@media (width <= 700px) {
+  .join .community-paper {
+    filter: blur(0.85px);
+  }
+
+  .join .join-wrap {
+    row-gap: 38px;
+  }
+
+  .join .join-editorial h2 {
+    font-size: clamp(38px, 7.6vw, 58px);
+  }
+}
+
+@media (width <= 420px) {
+  .join .join-wrap {
+    padding-inline: 20px;
+  }
+
+  .join .join-panel {
+    padding: 24px 20px;
+    border-radius: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .join .orbit-print {
+    animation: none;
+  }
+
+  .join *,
+  .join *::after {
+    transition: none !important;
+  }
+}
