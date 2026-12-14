@@ -14,6 +14,7 @@
 import { getMetadata } from '../../scripts/aem.js';
 import { loadFragment } from '../fragment/fragment.js';
 import { glyph, inlineIcon } from '../../scripts/glyphs.js';
+import { el, cleanHref } from '../../scripts/dom.js';
 import { loadPlaceholders, sitePath, t } from '../../scripts/placeholders.js';
 import { onFrame } from '../../scripts/journey.js';
 import createAmbience from './ambience.js';
@@ -26,28 +27,6 @@ const AUDIO = /\.(mp4|m4a|aac|mp3|ogg|oga|opus|wav)(?:[?#]|$)/i;
 function navPath() {
   const navMeta = getMetadata('nav');
   return navMeta ? new URL(navMeta, window.location).pathname : sitePath('nav');
-}
-
-function el(tag, className, attrs = {}) {
-  const node = document.createElement(tag);
-  if (className) node.className = className;
-  Object.entries(attrs).forEach(([name, value]) => node.setAttribute(name, value));
-  return node;
-}
-
-/**
- * Los enlaces autorados pueden venir como URL completa a esta misma página
- * (https://…/125/#comunidad): se deja solo el ancla.
- */
-function cleanHref(a) {
-  const href = a.getAttribute('href') || '#';
-  try {
-    const url = new URL(href, window.location);
-    const samePage = url.origin === window.location.origin
-      && url.pathname === window.location.pathname;
-    if (url.hash && samePage) return url.hash;
-  } catch { /* href relativo raro: tal cual */ }
-  return href;
 }
 
 /** Enlace de capítulo: texto en un <span> (el menú móvil lo anima por líneas). */

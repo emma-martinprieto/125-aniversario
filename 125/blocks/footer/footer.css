@@ -1,20 +1,170 @@
-footer {
-  background-color: var(--light-color);
-  font-size: var(--body-font-size-xs);
+/* Pie del club (#club-footer) — cascada final del V13. */
+
+.footer.club-footer {
+  position: relative;
+  isolation: isolate;
+  padding: clamp(55px, 6vw, 112px) var(--outer) clamp(26px, 3vw, 54px);
+  color: #8294b1;
+  background: #080c14;
+  font: 400 14px/1.45 var(--font-text);
 }
 
-footer .footer > div {
-  margin: auto;
-  max-width: 1200px;
-  padding: 40px 24px 24px;
+/* Fondo autorado: degradado sobre la foto, «center/cover» del V13. */
+.footer .footer-plate {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
 }
 
-footer .footer p {
+.footer .footer-plate img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.footer .footer-plate::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, #02050bc9, #050a12db 55%, #090f1bc2);
+}
+
+.footer .footer-mark {
+  display: flex;
+  align-items: center;
+  gap: clamp(15px, 2.1vw, 34px);
+  padding-bottom: clamp(28px, 3.6vw, 59px);
+  border-bottom: 1px solid #687c9d2b;
+}
+
+.footer .footer-home {
+  display: block;
+  flex: none;
+}
+
+.footer .footer-home .footer-crest {
+  display: block;
+  height: clamp(40px, 4.5vw, 76px);
+  width: auto;
+  aspect-ratio: 135.76 / 92.08;
+  color: var(--navy);
+}
+
+.footer .footer-mark > span {
+  font-size: clamp(12px, 1vw, 17px);
+  color: #637898;
+}
+
+.footer .back-top {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  color: #7e91af;
+  font-size: 12px;
+}
+
+.footer .back-top svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: scale .37s cubic-bezier(.2, .9, .27, 1.27), translate .34s cubic-bezier(.2, .8, .2, 1);
+}
+
+.footer .footer-nav {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px 4vw;
+  padding-block: clamp(32px, 4.4vw, 86px);
+}
+
+.footer .footer-nav h3 {
+  margin: 0 0 12px;
+  font: 600 10.5px/1.4 var(--font-text);
+  text-transform: uppercase;
+  letter-spacing: .16em;
+  color: #627899;
+}
+
+.footer .footer-nav ul {
   margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-@media (width >= 900px) {
-  footer .footer > div {
-    padding: 40px 32px 24px;
+.footer .footer-nav a,
+.footer .footer-legal a {
+  display: inline-block;
+  padding: 6px 0;
+  color: #7a8dab;
+}
+
+.footer a:hover,
+.footer a:focus-visible {
+  color: #c6d3e6;
+}
+
+.footer a:focus-visible {
+  outline: 1px solid currentcolor;
+  outline-offset: 4px;
+}
+
+.footer .footer-nav a:hover,
+.footer .footer-legal a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.footer .footer-legal {
+  padding-top: clamp(20px, 2.2vw, 34px);
+  border-top: 1px solid #687c9d2b;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  color: #647997;
+  font-size: 12px;
+}
+
+.footer .footer-legal nav {
+  display: flex;
+  gap: clamp(12px, 2.5vw, 32px);
+  flex-wrap: wrap;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .footer .back-top:hover svg {
+    translate: 0 -3px;
+  }
+}
+
+@media (width <= 600px) {
+  .footer .footer-nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px 20px;
+  }
+
+  .footer .footer-legal {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .footer .footer-mark > span {
+    max-width: 13ch;
+  }
+
+  .footer .back-top {
+    gap: 4px;
+  }
+
+  .footer .footer-nav a {
+    padding: 8px 0;
   }
 }

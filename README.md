@@ -39,6 +39,18 @@ Es un documento normal, sin tablas. El código reconoce cada parte por su conten
 - **Sonido ambiente:** un enlace a la pista de audio (`.mp4`, `.m4a`, `.mp3`…). Su texto («Sonido ambiente») es el rótulo del botón en el menú móvil. La pista solo se descarga tras la primera interacción.
 - **Imagen:** la foto de fondo del menú móvil. En el V13 es la misma foto nocturna de la portada.
 
+### Fragmento /125/footer (pie del club)
+
+También sin tablas, y en este orden:
+
+- **Escudo:** `:escudo-125:` enlazado a `#inicio`.
+- **Nombre:** un párrafo de texto («Real Madrid Club de Fútbol»).
+- **Volver arriba:** un párrafo con un enlace a `#inicio` («Volver arriba»). La flecha la pone el código.
+- **Columnas:** cada encabezado (Equipos, El club, Bernabéu, Madridistas) seguido de su lista de enlaces.
+- **Copyright:** un párrafo con «Real Madrid ©». El código añade el año en curso; si se escribe un año, lo sustituye.
+- **Enlaces legales:** una lista sin encabezado (Aviso legal, Privacidad, Cookies, Contacto).
+- **Imagen:** la foto de fondo del pie. El código le pone encima el degradado del V13.
+
 ### Hoja /125/placeholders (columnas Key y Text)
 
 | Key | Uso |
@@ -59,6 +71,9 @@ Es un documento normal, sin tablas. El código reconoce cada parte por su conten
 | `menu-dismiss` | Texto visible del botón de cerrar |
 | `sound-on` | Botón de sonido mientras suena (silenciar) |
 | `sound-off` | Botón de sonido en silencio (activar) |
+| `footer-home` | Escudo del pie (volver al inicio) |
+| `footer-nav` | Nombre accesible de las columnas del pie |
+| `footer-legal` | Nombre accesible de los enlaces legales |
 
 ## Referencia de diseño
 
