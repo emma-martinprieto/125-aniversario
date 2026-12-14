@@ -30,6 +30,15 @@ la landing NFL bajo `/nfl/`.
   3. `stories`;
   4. `join`.
 
+### Fragmento /125/nav (cabecera y menú móvil)
+
+Es un documento normal, sin tablas. El código reconoce cada parte por su contenido:
+
+- **Escudo:** el icono `:escudo-125:`, enlazado a `#inicio`. Va en el centro de la cabecera.
+- **Enlaces de capítulo:** una lista (`#spot`, `#aniversario`, `#archivo-125`, `#comunidad`). La primera mitad va a la izquierda del escudo y la segunda a la derecha. En el móvil pasan al menú.
+- **Sonido ambiente:** un enlace a la pista de audio (`.mp4`, `.m4a`, `.mp3`…). Su texto («Sonido ambiente») es el rótulo del botón en el menú móvil. La pista solo se descarga tras la primera interacción.
+- **Imagen:** la foto de fondo del menú móvil. En el V13 es la misma foto nocturna de la portada.
+
 ### Hoja /125/placeholders (columnas Key y Text)
 
 | Key | Uso |
@@ -42,6 +51,14 @@ la landing NFL bajo `/nfl/`.
 | `journey-clock-next` | Flecha guía del reloj |
 | `journey-pattern-next` | Flecha guía del patrón |
 | `journey-intro-down` | Flecha guía de la intro de historias |
+| `header-nav` | Nombre accesible de la navegación |
+| `header-home` | Escudo (volver al inicio) |
+| `menu-title` | Título (oculto) y nombre accesible del menú móvil |
+| `menu-open` | Botón de abrir el menú móvil |
+| `menu-close` | Nombre accesible del botón de cerrar |
+| `menu-dismiss` | Texto visible del botón de cerrar |
+| `sound-on` | Botón de sonido mientras suena (silenciar) |
+| `sound-off` | Botón de sonido en silencio (activar) |
 
 ## Referencia de diseño
 

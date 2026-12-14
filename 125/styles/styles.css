@@ -406,10 +406,6 @@ html:is(.opening-wait, .opening-run) {
 
 /* ─── Capítulos (125/scripts/journey.js) ──────────────── */
 
-/* Las listas de selectores y el orden son los del V13; donde el lint ve especificidad
-   descendente, las reglas tocan propiedades distintas. */
-/* stylelint-disable no-descending-specificity */
-
 main > .section.prologue {
   position: relative;
   height: 415vh;
@@ -562,8 +558,6 @@ main > .section.time-chapter {
     animation: none !important;
   }
 }
-
-/* stylelint-enable no-descending-specificity */
 
 /* ─── Animaciones compartidas ─────────────────────────── */
 

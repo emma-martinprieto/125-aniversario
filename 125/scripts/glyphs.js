@@ -8,7 +8,8 @@ const SVG_NS = 'http://www.w3.org/2000/svg';
 /**
  * Crea un SVG de interfaz decorativo.
  * @param {string} viewBox
- * @param {string[]} paths atributos d de cada trazo
+ * @param {Array<string|{d: string, className: string}>} paths atributos d de cada trazo
+ *   (con clase, si el CSS muestra u oculta ese trazo)
  * @param {string} [className]
  * @returns {SVGSVGElement}
  */
@@ -18,9 +19,10 @@ export function glyph(viewBox, paths, className) {
   svg.setAttribute('aria-hidden', 'true');
   svg.setAttribute('focusable', 'false');
   if (className) svg.setAttribute('class', className);
-  paths.forEach((d) => {
+  paths.forEach((item) => {
     const path = document.createElementNS(SVG_NS, 'path');
-    path.setAttribute('d', d);
+    path.setAttribute('d', typeof item === 'string' ? item : item.d);
+    if (item.className) path.setAttribute('class', item.className);
     svg.append(path);
   });
   return svg;
