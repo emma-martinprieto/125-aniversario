@@ -11,7 +11,7 @@ la landing NFL bajo `/nfl/`.
 ## Estructura
 
 - **Código:** `125/` (`blocks`, `scripts`, `styles`, `fonts`, `icons`). En la raíz quedan `head.html`, `404.html`, la configuración y los workflows.
-- **Páginas en DA**, solo en español:
+- **Páginas en DA**, solo en español. La cabecera ya muestra el selector «ES / EN», pero solo visual: ES marcado y EN sin acción (no cambia textos ni navega) hasta que exista la versión inglesa en `/125/en/`:
   - `/125/`: la landing.
   - `/125/nav` y `/125/footer`: fragmentos de cabecera y pie.
   - `/125/placeholders`: hoja con los textos de interfaz (aria-labels, unidades del reloj, estados de los controles), con columnas Key y Text.
@@ -130,6 +130,7 @@ Es un documento normal, sin tablas. El código reconoce cada parte por su conten
 - **Enlaces de capítulo:** una lista (`#spot`, `#aniversario`, `#archivo-125`, `#comunidad`). La primera mitad va a la izquierda del escudo y la segunda a la derecha. En el móvil pasan al menú.
 - **Sonido ambiente:** un enlace a la pista de audio (`.mp4`, `.m4a`, `.mp3`…). Su texto («Sonido ambiente») es el rótulo del botón en el menú móvil. La pista solo se descarga tras la primera interacción.
 - **Imagen:** la foto de fondo del menú móvil. En el V13 es la misma foto nocturna de la portada.
+- **Idiomas (opcional, aún no):** un enlace con el texto de `lang-es` («ES») a `/125/` y otro con el de `lang-en` («EN») a `/125/en/`. Mientras no estén, «ES / EN» son botones que no hacen nada; en cuanto se autoran, pasan a ser enlaces (el idioma de la página, por `<html lang>`, se marca como actual). No hay que tocar código.
 
 ### Fragmento /125/footer (pie del club)
 
@@ -163,6 +164,11 @@ También sin tablas, y en este orden:
 | `menu-dismiss` | Texto visible del botón de cerrar |
 | `sound-on` | Botón de sonido mientras suena (silenciar) |
 | `sound-off` | Botón de sonido en silencio (activar) |
+| `lang-group` | Nombre accesible del selector de idioma y rótulo del menú móvil: «Idioma» |
+| `lang-es` | Etiqueta visible: «ES» |
+| `lang-es-name` | Nombre accesible: «Español» |
+| `lang-en` | Etiqueta visible: «EN» |
+| `lang-en-name` | Nombre accesible: «English» |
 | `footer-home` | Escudo del pie (volver al inicio) |
 | `footer-nav` | Nombre accesible de las columnas del pie |
 | `footer-legal` | Nombre accesible de los enlaces legales |

@@ -6,8 +6,10 @@
  *   - la lista de enlaces a capítulos                      → mitad izquierda / mitad derecha
  *   - el enlace a la pista de audio (.mp4, .m4a, .mp3…)    → botón de sonido; su texto es el rótulo
  *   - una imagen                                           → fondo del menú móvil
+ *   - (opcional) un enlace cuyo texto es lang-es o lang-en → ese idioma pasa a ser enlace
  * Textos (hoja /125/placeholders): header-nav, header-home, menu-title, menu-open,
- * menu-close, menu-dismiss, sound-on, sound-off.
+ * menu-close, menu-dismiss, sound-on, sound-off, lang-group, lang-es, lang-es-name,
+ * lang-en, lang-en-name.
  * El recorrido (journey) da la opacidad, la paleta (noche, papel, tinta), el paso de
  * capítulo y el enlace activo; el sonido sigue la presencia del estadio.
  */
@@ -22,6 +24,8 @@ import createAmbience from './ambience.js';
 const PHONE = window.matchMedia('(max-width:700px), (max-width:1000px) and (max-height:520px) and (pointer:coarse)');
 const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)');
 const AUDIO = /\.(mp4|m4a|aac|mp3|ogg|oga|opus|wav)(?:[?#]|$)/i;
+/** Idiomas del selector: código y atributo lang de su etiqueta. */
+const LANGUAGES = [['es', 'es'], ['en', 'en-GB']];
 
 /** Metadato Nav; si no, /125/nav (o /125/drafts/nav en borradores). */
 function navPath() {
@@ -59,10 +63,39 @@ function soundButton(caption) {
 }
 
 /**
- * Menú móvil: en «teléfono» los enlaces y el botón de sonido se mueven (no se duplican)
- * al <dialog>; al volver a escritorio, a su sitio.
+ * Selector de idioma «ES / EN». Sin enlace autorado, cada idioma es un botón que solo
+ * marca el activo (aria-pressed) y no hace nada; con enlace en /125/nav (texto lang-es
+ * o lang-en), es un enlace a esa versión, y el activo lleva aria-current.
+ * @param {Object<string, string>} hrefs código de idioma → URL autorada
  */
-function phoneMenu(header, topbar, nav, trigger, sound, plate) {
+function languageSwitch(hrefs) {
+  const active = (document.documentElement.lang || LANGUAGES[0][0]).slice(0, 2);
+  const group = el('div', 'rm-language', { role: 'group', 'aria-label': t('lang-group') });
+  LANGUAGES.forEach(([code, lang], index) => {
+    if (index) {
+      const divider = el('span', 'rm-language-divider', { 'aria-hidden': 'true' });
+      divider.textContent = '/';
+      group.append(divider);
+    }
+    const current = code === active;
+    const choice = hrefs[code]
+      ? el('a', 'rm-language-choice', { href: hrefs[code], hreflang: lang })
+      : el('button', 'rm-language-choice', { type: 'button', 'aria-pressed': String(current) });
+    if (hrefs[code] && current) choice.setAttribute('aria-current', 'page');
+    choice.lang = lang;
+    choice.dataset.rmLanguage = code;
+    choice.setAttribute('aria-label', t(`lang-${code}-name`));
+    choice.textContent = t(`lang-${code}`);
+    group.append(choice);
+  });
+  return group;
+}
+
+/**
+ * Menú móvil: en «teléfono» los enlaces, el botón de sonido y el selector de idioma se
+ * mueven (no se duplican) al <dialog>; al volver a escritorio, a su sitio.
+ */
+function phoneMenu(header, topbar, nav, trigger, sound, language, plate) {
   const menu = el('dialog', '', { id: 'phone-menu', 'aria-labelledby': 'menu-heading' });
   const inner = el('div', 'phone-menu-inner');
   const head = el('div', 'phone-menu-head');
@@ -77,11 +110,13 @@ function phoneMenu(header, topbar, nav, trigger, sound, plate) {
   const menuLinks = el('nav', 'phone-links', { 'aria-label': t('menu-title') });
   inner.append(head, menuLinks);
   const audioSlot = sound ? el('div', 'phone-pref', { id: 'menu-audio' }) : null;
-  if (audioSlot) {
-    const preferences = el('div', 'phone-preferences');
-    preferences.append(audioSlot);
-    inner.append(preferences);
-  }
+  const languageSlot = el('div', 'phone-pref', { id: 'menu-language' });
+  const languageLabel = el('span', 'phone-pref-label');
+  languageLabel.textContent = t('lang-group');
+  languageSlot.append(languageLabel);
+  const preferences = el('div', 'phone-preferences');
+  preferences.append(...[audioSlot, languageSlot].filter(Boolean));
+  inner.append(preferences);
   menu.append(inner);
   if (plate) menu.style.setProperty('--drawer-plate', `url("${plate}")`);
   header.append(menu);
@@ -90,6 +125,7 @@ function phoneMenu(header, topbar, nav, trigger, sound, plate) {
     [nav.querySelector('.navleft'), menuLinks],
     [nav.querySelector('.navright'), menuLinks],
     [sound, audioSlot],
+    [language, languageSlot],
   ].filter(([node, destination]) => node && destination).map(([node, destination]) => {
     const slot = document.createComment('navigation');
     node.before(slot);
@@ -190,7 +226,12 @@ export default async function decorate(block) {
   const links = [...fragment.querySelectorAll('a[href]')];
   const brandSource = links.find((a) => a.querySelector('.icon'));
   const soundSource = links.find((a) => AUDIO.test(a.getAttribute('href')));
-  const chapterSources = links.filter((a) => a !== brandSource && a !== soundSource);
+  const languageSources = LANGUAGES
+    .map(([code]) => [code, t(`lang-${code}`)])
+    .map(([code, text]) => [code, text && links.find((a) => a.textContent.trim() === text)])
+    .filter(([, a]) => a);
+  const chapterSources = links.filter((a) => a !== brandSource && a !== soundSource
+    && !languageSources.some(([, source]) => source === a));
   const picture = fragment.querySelector('picture');
 
   const topbar = block;
@@ -247,11 +288,15 @@ export default async function decorate(block) {
     topbar.append(sound);
   }
   topbar.append(nav);
+  const language = languageSwitch(Object.fromEntries(languageSources
+    .map(([code, a]) => [code, a.getAttribute('href')])));
+  topbar.append(language);
 
-  phoneMenu(block.closest('header') || document.body, topbar, nav, trigger, sound, picture ? plateUrl(picture) : '');
+  const plate = picture ? plateUrl(picture) : '';
+  phoneMenu(block.closest('header') || document.body, topbar, nav, trigger, sound, language, plate);
 
   // Estado del recorrido
-  const tinted = [...marks, sound].filter(Boolean);
+  const tinted = [...marks, sound, language].filter(Boolean);
   let lastNav = null;
   onFrame((s) => {
     topbar.style.setProperty('--nav-opacity', s.navAlpha.toFixed(3));

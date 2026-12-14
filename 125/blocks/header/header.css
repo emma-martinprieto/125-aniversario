@@ -133,11 +133,13 @@ body:has(.cinema-host) .topbar {
 
 /* Paso horizontal patrón → intro: cada elemento toma la tinta del panel que tiene debajo */
 .topbar.chapter-crossing .navside a,
+.topbar.chapter-crossing .rm-language,
 .topbar.chapter-crossing .sound-switch {
   color: var(--anniversary-grey);
 }
 
 .topbar.chapter-crossing .navside a.over-light,
+.topbar.chapter-crossing .rm-language.over-light,
 .topbar.chapter-crossing .sound-switch.over-light {
   color: var(--navy);
 }
@@ -236,6 +238,68 @@ body:has(.cinema-host) .topbar {
   outline-offset: 3px;
 }
 
+/* ─── Idioma ──────────────────────────────────────────── */
+
+.rm-language {
+  position: absolute;
+  z-index: 1;
+  right: var(--outer, 24px);
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  color: inherit;
+  font: 600 10px/1 var(--font-text);
+  letter-spacing: 0.09em;
+  pointer-events: auto;
+}
+
+.rm-language-choice {
+  display: inline-grid;
+  place-items: center;
+  box-sizing: border-box;
+  min-width: 24px;
+  min-height: 34px;
+  padding: 3px 2px;
+  border: 0;
+  border-radius: 2px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-decoration: none;
+  appearance: none;
+  cursor: pointer;
+  transition: opacity 0.25s, translate 0.32s, color 0.25s;
+}
+
+.rm-language-choice:is([aria-pressed='true'], [aria-current='page']) {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.42em;
+}
+
+.rm-language-choice:not([aria-pressed='true'], [aria-current='page']) {
+  opacity: 0.8;
+}
+
+.rm-language-choice:focus-visible {
+  outline: 1.5px solid currentcolor;
+  outline-offset: 1px;
+}
+
+.rm-language-divider {
+  opacity: 0.55;
+}
+
+@media (height <= 500px) and (width >= 480px) {
+  .rm-language-choice {
+    min-height: 28px;
+  }
+}
+
 /* ─── Botones con icono ───────────────────────────────── */
 
 .menu-trigger,
@@ -250,6 +314,10 @@ body:has(.cinema-host) .topbar {
 @media (hover: hover) and (pointer: fine) {
   :is(.sound-switch, .menu-trigger):hover svg {
     scale: 1.12;
+  }
+
+  .rm-language-choice:hover {
+    translate: 0 -1.5px;
   }
 }
 
@@ -277,7 +345,8 @@ body:has(.cinema-host) .topbar {
   }
 
   .topnav .navside,
-  .topbar > .sound-switch {
+  .topbar > .sound-switch,
+  .topbar > .rm-language {
     display: none;
   }
 
@@ -595,6 +664,41 @@ body:has(.cinema-host) .topbar {
     letter-spacing: 0.005em;
   }
 
+  #menu-language {
+    order: -1;
+    gap: 17px;
+    min-height: 44px;
+  }
+
+  .phone-pref-label {
+    color: #b5bbcc;
+    font: 400 12px/1.3 var(--font-text);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .phone-pref .rm-language {
+    position: static;
+    inset: auto;
+    transform: none;
+    align-items: center;
+    height: auto;
+    margin: 0;
+    color: var(--anniversary-grey);
+    font-size: 13px;
+    letter-spacing: 0.075em;
+  }
+
+  .phone-pref .rm-language-choice {
+    min-width: 44px;
+    min-height: 44px;
+    font-size: 13px;
+  }
+
+  .phone-pref .rm-language-choice:is([aria-pressed='true'], [aria-current='page']) {
+    color: var(--drawer-accent);
+  }
+
   html.menu-open {
     overflow: hidden;
   }
@@ -643,6 +747,10 @@ body:has(.cinema-host) .topbar {
     margin-top: 12px;
     padding: 0;
   }
+
+  #menu-language .phone-pref-label {
+    display: none;
+  }
 }
 
 /* ─── Movimiento reducido ─────────────────────────────── */
@@ -659,6 +767,7 @@ body:has(.cinema-host) .topbar {
   .topbar button *,
   #phone-menu button,
   #phone-menu button *,
+  .rm-language-choice,
   .navside a::after {
     transition: none !important;
   }
