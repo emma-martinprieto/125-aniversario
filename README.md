@@ -30,6 +30,20 @@ la landing NFL bajo `/nfl/`.
   3. `stories`;
   4. `join`.
 
+### Bloque Stadium Hero (el estadio del prólogo)
+
+Una fila por elemento. El código reconoce cada uno por su contenido:
+
+- **1.ª imagen:** la foto aérea del estadio. Su texto alternativo es el de la foto. Es el LCP.
+- **2.ª imagen:** la ciudad alrededor del estadio (escritorio).
+- **3.ª imagen, opcional:** la ciudad en el móvil.
+- **Encabezado:** el titular. Cada salto de línea (Mayús + Intro) es una línea: «Celebramos / 125 años / de historia».
+- **Párrafo:** la entradilla.
+- **Enlace, opcional:** destino de la flecha. Si no hay, baja al spot.
+
+Las fotos se piden a 2000 px porque también son las texturas del relieve 3D. El relieve y la vida
+en miniatura se cargan después de las fotos; sin WebGL o con movimiento reducido queda la foto.
+
 ### Fragmento /125/nav (cabecera y menú móvil)
 
 Es un documento normal, sin tablas. El código reconoce cada parte por su contenido:

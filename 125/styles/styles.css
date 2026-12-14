@@ -35,6 +35,33 @@
   --cue-edge: max(3.2svh, 16px, env(safe-area-inset-bottom));
   --cue-center: calc(var(--cue-edge) + var(--cue-h) * 0.5);
   --cue-bottom: calc(var(--cue-center) - 22px);
+
+  /* titulares de Arizona (héroe e historias) */
+  --story-heading-size: clamp(28px, 3.08vw, 54.4px);
+}
+
+@media (width >= 601px) and (width <= 850px) {
+  :root {
+    --story-heading-size: clamp(27.2px, 4.88vw, 44.8px);
+  }
+}
+
+@media (width <= 600px) {
+  :root {
+    --story-heading-size: clamp(24px, 6.56vw, 36.8px);
+  }
+}
+
+@media (height <= 520px) and (orientation: landscape) {
+  :root {
+    --story-heading-size: clamp(18.4px, 5.36vh, 27.2px);
+  }
+}
+
+@media (width <= 600px) and (height <= 650px) and (orientation: portrait) {
+  :root {
+    --story-heading-size: clamp(21.6px, 6.24vw, 26.4px);
+  }
 }
 
 @media (width <= 700px) {

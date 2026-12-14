@@ -1,0 +1,293 @@
+/* Estadio del prólogo — cascada final del V13 (.stadium-parallax, #stadium-scene, .hero-lockup). */
+
+/* Las capas se colocan sobre el marco sticky del prólogo, como en el V13. */
+.stadium-hero {
+  display: contents;
+}
+
+.stadium-hero .stadium-probe {
+  position: absolute;
+  top: 0;
+  width: 0;
+  height: var(--head);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.stadium-hero .stadium-parallax {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  pointer-events: none;
+}
+
+.stadium-hero .stadium-parallax::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(to bottom, transparent 71%, rgb(5 7 13 / 12%) 84%, rgb(5 7 13 / 44%) 100%);
+}
+
+.stadium-hero .stadium-scene {
+  position: absolute;
+  inset: -5%;
+  z-index: 0;
+  overflow: hidden;
+  background: #070a10;
+}
+
+/* La foto y la ciudad se colocan con la composición que calcula el bloque (--map-*). */
+.stadium-hero .stadium-scene img {
+  position: absolute;
+  left: 50%;
+  top: var(--map-y, 44%);
+  display: block;
+  height: auto;
+  max-width: none;
+  transform: translate(-50%, -50%);
+  transform-origin: center;
+  object-fit: fill;
+  pointer-events: none;
+}
+
+.stadium-hero .stadium-scene .stadium-fallback {
+  z-index: 1;
+  width: calc(var(--map-w, 100vw) * 60 / 77);
+}
+
+.stadium-hero .stadium-scene .stadium-city {
+  z-index: 0;
+  width: calc(var(--map-w, 100vw) * 2.1);
+  height: calc(var(--map-h, 56.25vw) * 3.8);
+}
+
+.stadium-hero .stadium-scene canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.stadium-hero .stadium-canvas {
+  z-index: 2;
+}
+
+.stadium-hero .stadium-life {
+  z-index: 3;
+  opacity: 0;
+}
+
+.stadium-hero .stadium-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgb(4 6 16 / 39%), transparent 25%, transparent 62%, rgb(4 6 13 / 40%) 87%, rgb(4 6 13 / 65%));
+}
+
+/* Titular y flecha */
+.stadium-hero .hero-lockup {
+  position: absolute;
+  z-index: 2;
+  left: var(--outer);
+  right: var(--outer);
+  bottom: var(--cue-edge);
+  display: flex;
+  justify-content: center;
+  text-align: center;
+  pointer-events: none;
+}
+
+.stadium-hero .discover {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  max-width: 100%;
+  min-width: 0;
+  margin-inline: auto;
+  color: var(--anniversary-grey);
+  font: 500 clamp(12px, 0.912vw, 16.8px)/1 var(--font-title);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  text-shadow: 0 1px 14px #0007;
+  pointer-events: auto;
+}
+
+.stadium-hero .hero-anniversary-title {
+  position: relative;
+  top: 5px;
+  margin: 0 0 15px;
+  color: inherit;
+  font: 400 calc(var(--story-heading-size) * 0.85)/0.96 var(--font-title);
+  letter-spacing: -0.0329em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.stadium-hero .hero-anniversary-title span {
+  display: inline-block;
+}
+
+.stadium-hero .hero-anniversary-deck {
+  --deck-base: clamp(12px, 0.94vw, 15px);
+
+  position: relative;
+  top: -5px;
+  margin: 6px 0 0;
+  color: inherit;
+  font-family: var(--font-text);
+  font-weight: 400;
+  font-size: calc(var(--deck-base) + 2px);
+  line-height: calc(var(--deck-base) * 1.34);
+  letter-spacing: 0.009em;
+  text-transform: none;
+  text-wrap: balance;
+}
+
+.stadium-hero .discover svg.scroll-glyph {
+  margin-top: clamp(31px, 4.6svh, 56px);
+}
+
+/* Entrada tras la portada */
+.opening-run .stadium-hero .stadium-parallax {
+  animation: stadium-in 1.25s 0.24s cubic-bezier(0.18, 0.72, 0.21, 1) both;
+  transform-origin: 50% 46%;
+}
+
+.opening-run .stadium-hero .hero-anniversary-title {
+  animation: copy-in 0.77s 0.54s cubic-bezier(0.17, 0.77, 0.18, 1) both;
+}
+
+.opening-run .stadium-hero .hero-anniversary-deck {
+  animation: copy-in 0.75s 0.65s cubic-bezier(0.17, 0.77, 0.18, 1) both;
+}
+
+.opening-run .stadium-hero .discover svg.scroll-glyph {
+  animation: arrow-in 0.61s 0.87s cubic-bezier(0.18, 0.66, 0.23, 1) both;
+}
+
+@media (width <= 700px) {
+  .stadium-hero .discover {
+    font-size: clamp(12px, 3.04vw, 14.4px);
+  }
+}
+
+@media (height <= 510px) and (orientation: landscape) {
+  .stadium-hero .hero-anniversary-deck {
+    --deck-base: 12px;
+
+    margin-top: 3px;
+  }
+}
+
+@media (height <= 520px) and (orientation: landscape) and (pointer: coarse) {
+  .stadium-hero .hero-anniversary-title {
+    font-size: calc(var(--story-heading-size) * 1.15);
+  }
+
+  .stadium-hero .discover svg.scroll-glyph {
+    margin-top: 15px;
+  }
+}
+
+/* Teléfono (incluye el móvil apaisado) */
+@media (width <= 700px), (width <= 1000px) and (height <= 520px) and (pointer: coarse) {
+  .stadium-hero .hero-anniversary-title {
+    font-size: calc(var(--story-heading-size) * 1.4375);
+    line-height: 0.96;
+    text-align: center;
+  }
+
+  .stadium-hero .hero-anniversary-title span {
+    display: block;
+    white-space: nowrap;
+  }
+
+  .stadium-hero .hero-anniversary-deck {
+    --deck-base: calc(clamp(12px, 0.94vw, 15px) * 1.3225);
+  }
+
+  .opening-run .stadium-hero .stadium-parallax {
+    animation: stadium-opacity 1.13s 0.24s cubic-bezier(0.22, 0.62, 0.3, 1) both;
+  }
+}
+
+@media (width <= 700px) and (orientation: portrait) {
+  .stadium-hero .stadium-parallax::after {
+    background: linear-gradient(180deg, #04071019, transparent 17%, transparent 55%, #04071022 70%, #040710a8 100%);
+  }
+
+  .stadium-hero .stadium-shade {
+    background: linear-gradient(180deg, rgb(4 6 16 / 36%), transparent 27%, transparent 61%, rgb(4 6 13 / 62%));
+  }
+
+  .stadium-hero .hero-lockup {
+    left: max(19px, env(safe-area-inset-left));
+    right: max(19px, env(safe-area-inset-right));
+  }
+
+  .stadium-hero .hero-anniversary-deck {
+    margin-top: 9px;
+    max-width: 31ch;
+  }
+
+  .stadium-hero .discover svg.scroll-glyph {
+    margin-top: clamp(29px, 4.2svh, 45px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .opening-run .stadium-hero .stadium-parallax,
+  .opening-run .stadium-hero .discover > * {
+    animation: none !important;
+  }
+}
+
+@keyframes stadium-in {
+  0% {
+    opacity: 0;
+    scale: 0.945;
+    clip-path: inset(12% 9% 12% 9%);
+  }
+
+  52% {
+    clip-path: inset(0);
+    opacity: 0.94;
+  }
+
+  100% {
+    opacity: 1;
+    scale: 1;
+    clip-path: inset(0);
+  }
+}
+
+@keyframes stadium-opacity {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes copy-in {
+  from {
+    opacity: 0;
+    translate: 0 25px;
+    clip-path: inset(-12% -3% 107%);
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+    clip-path: inset(-20% -3% -25%);
+  }
+}
