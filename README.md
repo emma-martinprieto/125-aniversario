@@ -79,6 +79,18 @@ Segundo paso del capítulo «Aniversario». Una fila por celda, en cualquier ord
 El vídeo se tiñe en WebGL con el azul del reloj y no se pide hasta que el reloj empieza a
 acercarse. Sin WebGL o sin vídeo quedan las filas de la tira, que se mueven en sentidos alternos.
 
+### Bloque Stories Intro (la intro de las historias)
+
+Tercer paso del capítulo «Aniversario»: entra desde la izquierda empujando al patrón.
+
+| Fila | Contenido |
+|---|---|
+| Entradilla | «Conoce las historias imposibles» |
+| Titular | Encabezado con un salto de línea (Mayús+Intro) por renglón. La última palabra en cursiva: `Un madridista⏎espera lo que⏎nadie más *espera*` |
+| Párrafo | «Conoce a las leyendas y revive…» |
+| Años del margen | Dos celdas: `:year-1902:` \| `:year-2027:`. El texto alternativo es el año del nombre del icono, o el texto que se escriba junto al icono. |
+| Papel | `:paper-words:`, la textura de palabras del fondo |
+
 ### Fragmento /125/nav (cabecera y menú móvil)
 
 Es un documento normal, sin tablas. El código reconoce cada parte por su contenido:
