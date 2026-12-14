@@ -67,6 +67,18 @@ Cuando llega la fecha, el reloj pasa a contar el tiempo transcurrido desde el an
 scroll, la cámara entra en el hueco de una cifra. Las cifras se dibujan con los contornos de Arizona
 de `125/fonts/arizona-clock-outlines.json`, y mientras cargan se ve el reloj de texto.
 
+### Bloque Pattern (Imposible hasta que es real)
+
+Segundo paso del capítulo «Aniversario». Una fila por celda, en cualquier orden:
+
+- **Enlace al vídeo del claim** (`.mp4`): el lema en blanco sobre negro, en bucle, subido a DA.
+- **`:claim-imposible:`**: la tira del lema (`125/icons/claim-imposible.svg`) para las filas de
+  respaldo.
+- **Texto:** el lema, «Imposible hasta que es real». Es el nombre accesible del capítulo.
+
+El vídeo se tiñe en WebGL con el azul del reloj y no se pide hasta que el reloj empieza a
+acercarse. Sin WebGL o sin vídeo quedan las filas de la tira, que se mueven en sentidos alternos.
+
 ### Fragmento /125/nav (cabecera y menú móvil)
 
 Es un documento normal, sin tablas. El código reconoce cada parte por su contenido:
