@@ -14,3 +14,6 @@ _ref/
 # Ensure these files are tracked
 !CLAUDE.md
 !AGENTS.md
+
+# páginas de prueba locales (aem up --html-folder drafts)
+drafts/

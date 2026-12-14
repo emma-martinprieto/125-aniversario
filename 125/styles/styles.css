@@ -236,6 +236,420 @@ main img {
   width: 100%;
 }
 
+/* ─── Portada (#opening, 125/scripts/opening.js) ──────── */
+
+html:is(.opening-wait, .opening-run) {
+  overflow: hidden;
+  overscroll-behavior: none;
+  scroll-behavior: auto;
+}
+
+#opening,
+#opening::backdrop {
+  background: transparent;
+}
+
+#opening {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  overflow: hidden;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  color: var(--anniversary-grey);
+}
+
+#opening:not([open]) {
+  display: none;
+}
+
+.opening-start {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: var(--night);
+  color: var(--anniversary-grey);
+  overflow: hidden;
+  touch-action: pinch-zoom;
+  isolation: isolate;
+  /* stylelint-disable-next-line property-no-vendor-prefix -- Safari */
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.opening-start:focus-visible {
+  outline: none;
+}
+
+.opening-field {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.opening-light {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 48% 55%, #111624, #030509 75%);
+  overflow: hidden;
+  animation: light-opacity 2.45s 0.48s cubic-bezier(0.37, 0, 0.2, 1) backwards;
+}
+
+/* Foto nocturna autorada, con el velo del V13 encima (antes, ::after con --night-plate) */
+.opening-plate {
+  position: absolute;
+  inset: -9%;
+  pointer-events: none;
+  opacity: 0.65;
+  animation: night-tide 12s ease-in-out infinite alternate;
+}
+
+.opening-plate::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(147deg, #01020875, #04060b46 65%, #01020585);
+}
+
+.opening-plate picture,
+.opening-plate img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center;
+}
+
+.opening-mark {
+  display: grid;
+  place-items: center;
+  color: #fff;
+  line-height: 0;
+}
+
+.opening-seal {
+  display: block;
+  width: clamp(91px, 8.2vw, 136px);
+  height: auto;
+  aspect-ratio: 124.78 / 109.87;
+  line-height: 0;
+  pointer-events: none;
+  shape-rendering: geometricprecision;
+  animation: mark-opacity 1.15s 0.17s cubic-bezier(0.33, 0, 0.24, 1) backwards;
+}
+
+@media (height <= 500px) {
+  .opening-seal {
+    width: 80px;
+  }
+}
+
+.opening-guide {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  bottom: var(--cue-edge);
+  opacity: 0.72;
+  animation: cue-in 0.82s 0.98s both;
+}
+
+.opening-guide svg.scroll-glyph {
+  opacity: 1;
+}
+
+.opening-start:focus-visible .opening-cue {
+  color: #fff;
+  opacity: 1;
+}
+
+.opening-run .opening-start {
+  animation: unveil 0.47s 0.22s ease-out both;
+}
+
+.opening-run .opening-field {
+  animation: fade-mark 0.34s ease-in both;
+}
+
+.opening-run .opening-mark {
+  animation: fade-mark 0.32s ease-in both;
+}
+
+.opening-run .opening-guide {
+  animation: fade-mark 0.17s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #opening * {
+    animation: none !important;
+  }
+
+  .opening-run .opening-start {
+    opacity: 0;
+    transition: opacity 0.13s linear !important;
+  }
+}
+
+/* ─── Capítulos (125/scripts/journey.js) ──────────────── */
+
+/* Las listas de selectores y el orden son los del V13; donde el lint ve especificidad
+   descendente, las reglas tocan propiedades distintas. */
+/* stylelint-disable no-descending-specificity */
+
+main > .section.prologue {
+  position: relative;
+  height: 415vh;
+  height: 415svh;
+  background: #0a0c13;
+  color: #fff;
+}
+
+#inicio:focus {
+  outline: none;
+}
+
+main > .section.time-chapter {
+  position: relative;
+  height: 435vh;
+  height: 435svh;
+  background: #040507;
+  color: #fff;
+}
+
+.prologue-frame,
+.time-sticky {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.prologue-frame {
+  background: var(--night);
+}
+
+/* Los bloques de un capítulo se colocan como los hijos directos del marco en el V13. */
+.prologue-frame > div,
+.time-sticky > div:not(.chap-jumps) {
+  display: contents;
+}
+
+#comunidad {
+  scroll-margin-top: var(--head);
+}
+
+/* Anclas de los saltos: #spot en el prólogo, #lema y #historias en el capítulo sticky */
+.spot-landmark,
+.claim-landmark,
+.stories-landmark {
+  position: absolute;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+.spot-landmark {
+  top: 215vh;
+  top: 215svh;
+}
+
+.claim-landmark {
+  top: calc((100% - 100svh) * 0.485);
+}
+
+.stories-landmark {
+  top: calc((100% - 100svh) * 0.91);
+}
+
+/* ─── Flecha guía y saltos de capítulo ────────────────── */
+
+.hero-lockup .discover svg.scroll-glyph,
+.journey-link svg.scroll-glyph,
+.opening-guide svg.scroll-glyph {
+  display: block;
+  flex: none;
+  width: var(--cue-w);
+  height: var(--cue-h);
+  stroke: currentcolor;
+  fill: none;
+  stroke-width: 1.04;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  shape-rendering: geometricprecision;
+  pointer-events: none;
+  transition: none;
+  animation: invite 3.2s ease-in-out infinite;
+}
+
+.journey-link,
+.journey-link:hover,
+.journey-link:focus-visible {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  margin: 0;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  touch-action: manipulation;
+}
+
+.journey-link:focus-visible {
+  outline: 1.5px solid currentcolor;
+  outline-offset: 1px;
+}
+
+.chap-jumps {
+  position: absolute;
+  left: calc(50% - 22px);
+  bottom: var(--cue-bottom);
+  z-index: 5;
+  width: 44px;
+  height: 44px;
+  pointer-events: none;
+  color: var(--anniversary-grey);
+  opacity: var(--cue-alpha, 1);
+}
+
+.chap-jumps .journey-link {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.time-sticky[data-step='clock'] .clock-next,
+.time-sticky[data-step='pattern'] .pattern-next,
+.time-sticky[data-step='intro'] .intro-down {
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.chap-jumps .intro-down {
+  color: var(--navy);
+}
+
+.time-sticky.guide-hidden .chap-jumps .journey-link {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .journey-link svg.scroll-glyph,
+  .hero-lockup .discover svg.scroll-glyph {
+    animation: none !important;
+  }
+}
+
+/* stylelint-enable no-descending-specificity */
+
+/* ─── Animaciones compartidas ─────────────────────────── */
+
+@keyframes invite {
+  0%,
+  56%,
+  100% {
+    transform: translateY(-2px);
+  }
+
+  80% {
+    transform: translateY(3px);
+  }
+}
+
+@keyframes night-tide {
+  from {
+    transform: translate3d(-4%, 2%, 0) scale(1.02);
+  }
+
+  to {
+    transform: translate3d(4%, -3%, 0) scale(1.09);
+  }
+}
+
+@keyframes cue-in {
+  from {
+    opacity: 0;
+    translate: 0 -6px;
+  }
+
+  to {
+    opacity: 0.66;
+    translate: 0 0;
+  }
+}
+
+@keyframes arrow-in {
+  from {
+    opacity: 0;
+    translate: 0 -13px;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 -2px;
+  }
+}
+
+@keyframes fade-mark {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes unveil {
+  0%,
+  12% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes mark-opacity {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes light-opacity {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
 /* ─── Movimiento reducido ─────────────────────────────── */
 
 @media (prefers-reduced-motion: reduce) {

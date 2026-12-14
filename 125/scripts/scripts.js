@@ -10,6 +10,9 @@ import {
   loadSections,
   loadCSS,
 } from './aem.js';
+import { buildOpening, openingFirstFrame } from './opening.js';
+import { decorateChapters, startJourney } from './journey.js';
+import { loadPlaceholders } from './placeholders.js';
 
 if (window.trustedTypes && window.trustedTypes.createPolicy) {
   const innerTT = window.trustedTypes.createPolicy('tt-inner', {
@@ -123,9 +126,11 @@ function decorateButtons(main) {
 // eslint-disable-next-line import/prefer-default-export
 export function decorateMain(main) {
   decorateIcons(main);
+  buildOpening(main); // la tabla «Opening» sale del flujo antes de decorar secciones
   buildAutoBlocks(main);
   decorateSections(main);
   decorateBlocks(main);
+  decorateChapters(main);
   decorateButtons(main);
 }
 
@@ -136,11 +141,14 @@ export function decorateMain(main) {
 async function loadEager(doc) {
   document.documentElement.lang = 'es';
   decorateTemplateAndTheme();
+  loadPlaceholders(); // textos de interfaz: se piden ya, los usan la portada y el recorrido
   const main = doc.querySelector('main');
   if (main) {
     decorateMain(main);
     document.body.classList.add('appear');
     await loadSection(main.querySelector('.section'), waitForFirstImage);
+    openingFirstFrame();
+    startJourney();
   }
 
   /* La portada (#opening) espera a Arizona y RM Neue antes de abrirse: las fuentes se piden

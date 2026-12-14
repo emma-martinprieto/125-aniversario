@@ -20,6 +20,29 @@ la landing NFL bajo `/nfl/`.
 - Todos los textos, imágenes, URL y vídeos vienen de DA: el código no lleva ni textos ni URL de contenido.
   Los enlaces sin URL definitiva se autoran con `#`.
 
+## Contenido de la página /125/ en DA
+
+- **Portada:** tabla `Opening` arriba del todo, en su propia sección, con dos filas: el icono `:sello-125:` y la foto nocturna del fondo.
+  No es un bloque. `125/scripts/opening.js` la saca del flujo y monta la portada.
+- **Capítulos:** `125/scripts/journey.js` los reconoce por los bloques que contienen y monta la estructura sticky. Cada grupo va en su propia sección, en este orden:
+  1. `stadium-hero` y `film`;
+  2. `countdown`, `pattern` y `stories-intro`;
+  3. `stories`;
+  4. `join`.
+
+### Hoja /125/placeholders (columnas Key y Text)
+
+| Key | Uso |
+|---|---|
+| `opening-label` | Nombre accesible de la portada |
+| `opening-enter` | Botón de entrada de la portada |
+| `skip-to-stories` | Enlace «saltar» del teclado |
+| `chapter-prologue` | Nombre accesible del capítulo del estadio |
+| `chapter-time` | Nombre accesible del capítulo del reloj, el patrón y la intro |
+| `journey-clock-next` | Flecha guía del reloj |
+| `journey-pattern-next` | Flecha guía del patrón |
+| `journey-intro-down` | Flecha guía de la intro de historias |
+
 ## Referencia de diseño
 
 `_ref/Real_Madrid_125_Landing_V13.html` (fuera de git, unos 49 MB con todos los assets en base64). No se abre
