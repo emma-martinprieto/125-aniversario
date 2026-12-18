@@ -14,6 +14,11 @@ export function normalizePath(path) {
   return path.replace(/\/(index(\.html)?)?$/, '') || '/';
 }
 
+/** Código del idioma de la página: el de <html lang>, que pone scripts.js. */
+export function pageLanguage() {
+  return document.documentElement.lang || 'es';
+}
+
 /** Portada de la landing. */
 export function homePath() {
   return `${SITE_ROOT}/`;
