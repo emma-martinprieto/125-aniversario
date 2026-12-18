@@ -74,7 +74,7 @@ const HOVER = window.matchMedia('(hover: hover) and (pointer: fine)');
  * ceden el sitio. Las inmediatas absorben NEAR_SHARE (se recortan por el lado que da a ella y
  * se desplazan el resto) y las siguientes, lo que queda. Más allá no se mueve nada.
  */
-const GROW = 0.12;
+const GROW = 0.18;
 const NEAR_SHARE = 0.65;
 const GROW_MS = 450;
 const SHRINK_MS = 350;
@@ -419,6 +419,8 @@ export default async function decorate(block) {
   /* ─── Portada ─────────────────────────────────────────── */
 
   let coverOn = Boolean(introBox.childElementCount > 2);
+  /** Scroll del muro al aparecer la portada (null: el muro está fuera de la pantalla). */
+  let coverFrom = null;
   stage.classList.toggle('cover-on', coverOn);
   infoButton.hidden = !coverOn;
   infoButton.setAttribute('aria-pressed', String(coverOn));
@@ -435,8 +437,10 @@ export default async function decorate(block) {
     stage.classList.toggle('cover-on', on);
     infoButton.setAttribute('aria-pressed', String(on));
     if (on) {
-      // eslint-disable-next-line no-use-before-define
+      /* eslint-disable no-use-before-define */
+      coverFrom = scrolled();
       setHot(null);
+      /* eslint-enable no-use-before-define */
       lightCover();
     }
   }
@@ -722,8 +726,10 @@ export default async function decorate(block) {
     const delta = now - lastScroll;
     lastScroll = now;
     if (!delta || reader.open) return;
-    // La portada se queda al llegar al muro; se va al recorrerlo un poco con el scroll.
-    if (coverOn && now > Math.min(160, travel * 0.2) && now < travel) hideCover();
+    // La portada se queda al llegar al muro; se va al recorrerlo un poco con el scroll, hacia
+    // arriba o hacia abajo, desde donde apareció.
+    if (coverOn && coverFrom !== null
+      && Math.abs(now - coverFrom) > Math.min(160, travel * 0.2)) hideCover();
     tc = null;
     cam.y += delta / z;
     wake();
@@ -1129,13 +1135,14 @@ export default async function decorate(block) {
     if (!drag || e.pointerId !== drag.id) return;
     if (!drag.moved && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) > 6) {
       drag.moved = true;
-      hideCover();
       clearTimeout(holdTimer);
       if (!drag.touch) setHot(null);
       wall.classList.add('dragging');
       try { wall.setPointerCapture(e.pointerId); } catch { /* el puntero ya no está */ }
     }
     if (!drag.moved) return;
+    // En táctil, el gesto vertical es scroll: la portada se va con lo recorrido, no aquí.
+    if (!drag.touch || Math.abs(e.clientX - drag.x) > Math.abs(e.clientY - drag.y)) hideCover();
     const now = performance.now();
     const dt = Math.max(8, now - drag.t);
     const dx = e.clientX - drag.lx;
@@ -1973,11 +1980,24 @@ export default async function decorate(block) {
     pinchEnd.forEach((type) => stage.addEventListener(type, hidePinch, options));
   }
 
+  // La portada, en cada llegada al muro: al salir queda puesta y al entrar la cruza la luz. Fuera
+  // es menos de un 20 % a la vista: en la Comunidad asoma una franja bajo la cabecera.
+  new IntersectionObserver((entries) => {
+    const { intersectionRatio: seen } = entries[entries.length - 1];
+    if (seen < 0.2) {
+      if (reader.open) return;
+      setCover(true);
+      coverFrom = null;
+    } else if (seen >= 0.35 && coverFrom === null) {
+      coverFrom = scrolled();
+      if (coverOn) lightCover();
+    }
+  }, { threshold: [0.2, 0.35] }).observe(stage);
+
   // El acercamiento inicial del diseño, al entrar el muro en pantalla.
   new IntersectionObserver(([entry], observer) => {
     if (!entry.isIntersecting) return;
     observer.disconnect();
-    if (coverOn) lightCover();
     // La indicación, cuando el acercamiento ha terminado.
     setTimeout(showPinch, started || REDUCED.matches ? 300 : 1100);
     if (started) return;

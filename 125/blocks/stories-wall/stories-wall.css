@@ -437,9 +437,10 @@ html.wall-hold {
   gap: 10px;
   min-width: 44px;
   min-height: 44px;
-  padding: 0;
-  border: 0;
-  background: none;
+  padding: 0 18px;
+  border: 1px solid #fff5;
+  border-radius: 999px;
+  background: #071226cc;
   color: #f3f3f2;
   font: 600 14px / 1 var(--font-text);
   letter-spacing: 0.04em;
@@ -452,7 +453,7 @@ html.wall-hold {
   height: 20px;
   fill: none;
   stroke: currentcolor;
-  stroke-width: 1.2;
+  stroke-width: 2;
 }
 
 .stories-wall .wall-stage.reader-open .wall-list {
@@ -609,11 +610,12 @@ html.wall-index-open {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-width: 42px;
+  min-width: 44px;
   min-height: 44px;
   padding: 0;
-  border: 0;
-  background: none;
+  border: 1px solid #fff5;
+  border-radius: 999px;
+  background: #071226cc;
   color: #f3f3f2;
   cursor: pointer;
 }
@@ -624,7 +626,7 @@ html.wall-index-open {
   height: 25px;
   border: 1px solid #fff9;
   border-radius: 50%;
-  font: italic 18px / 23px Georgia, serif;
+  font: italic 700 18px / 23px Georgia, serif;
   text-align: center;
   transition: background 0.3s, color 0.3s;
 }
@@ -643,6 +645,9 @@ html.wall-index-open {
   display: flex;
   align-items: center;
   gap: 2px;
+  border: 1px solid #fff5;
+  border-radius: 999px;
+  background: #071226cc;
 }
 
 .stories-wall .wall-scale button {
@@ -652,7 +657,7 @@ html.wall-index-open {
   border: 0;
   background: none;
   color: #f3f3f2;
-  font: 23px / 1 var(--font-text);
+  font: 600 23px / 1 var(--font-text);
   cursor: pointer;
 }
 
@@ -767,6 +772,10 @@ html.wall-index-open {
 }
 
 @media (width <= 720px) {
+  .stories-wall .wall-list {
+    padding: 0;
+  }
+
   .stories-wall .wall-list span {
     display: none;
   }
