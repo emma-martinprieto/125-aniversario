@@ -36,7 +36,7 @@ const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
 const CHAPTERS = {
   prologue: ['stadium-hero', 'film'],
   time: ['countdown', 'pattern', 'stories-intro'],
-  archive: ['stories'],
+  archive: ['stories', 'stories-wall'],
   community: ['join'],
 };
 

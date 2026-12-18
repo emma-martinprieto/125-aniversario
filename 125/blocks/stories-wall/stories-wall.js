@@ -720,6 +720,23 @@ export default async function decorate(block) {
     }
   }
 
+  // Llegada por un enlace al muro (menú): la portada, puesta, y el scroll automático no la quita.
+  // Termina con el primer gesto del usuario; desde ahí vuelve a contar lo recorrido.
+  let arriving = false;
+  ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach((type) => {
+    window.addEventListener(type, () => {
+      if (!arriving) return;
+      arriving = false;
+      if (coverFrom !== null) coverFrom = scrolled();
+    }, { capture: true, passive: true });
+  });
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest('a[href^="#"]');
+    if (!link || !section.id || link.hash !== `#${section.id}`) return;
+    arriving = true;
+    setCover(true);
+  }, true);
+
   // Scroll vertical de la página → muro, mientras la sección está fija (sticky).
   window.addEventListener('scroll', () => {
     const now = scrolled();
@@ -728,7 +745,7 @@ export default async function decorate(block) {
     if (!delta || reader.open) return;
     // La portada se queda al llegar al muro; se va al recorrerlo un poco con el scroll, hacia
     // arriba o hacia abajo, desde donde apareció.
-    if (coverOn && coverFrom !== null
+    if (coverOn && coverFrom !== null && !arriving
       && Math.abs(now - coverFrom) > Math.min(160, travel * 0.2)) hideCover();
     tc = null;
     cam.y += delta / z;
@@ -744,11 +761,12 @@ export default async function decorate(block) {
     const a = window.scrollY + block.getBoundingClientRect().top;
     return [a, a + travel];
   };
-  window.addEventListener('touchstart', () => {
+  window.addEventListener('touchstart', (e) => {
     clearTimeout(flingTimer);
     const [a, b] = wallRange();
     const y = window.scrollY;
-    flingInside = travel > 0 && y > a + 2 && y < b - 2 && !reader.open;
+    // Solo los toques en el propio muro: los del menú, que va por encima, no son deslizamientos.
+    flingInside = block.contains(e.target) && travel > 0 && y > a + 2 && y < b - 2 && !reader.open;
   }, { passive: true });
   window.addEventListener('scroll', () => {
     if (!flingInside) return;
